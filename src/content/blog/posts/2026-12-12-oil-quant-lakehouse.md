@@ -1,5 +1,6 @@
 ---
 title: "Building a Financial Data Lakehouse for Quantitative Research"
+slug: "oil-quant-lakehouse"
 date: "2026-12-12"
 excerpt: "From raw market data to reproducible quantitative analytics: building Oil Quant Lakehouse with Polars, DuckDB, Floci, OpenTofu, Elasticsearch, and Metabase."
 tags: ["Data Engineering", "Quantitative Finance", "DuckDB", "Polars", "Python", "OpenTofu", "Elasticsearch"]
