@@ -1,0 +1,18 @@
+=== LOCAL ===
+run=1 code=200 dns=0.000044 connect=0.000286 tls=1.728613 ttfb=2.581699 total=2.688642 size=12432
+run=2 code=200 dns=0.000024 connect=0.000151 tls=4.298208 ttfb=10.763323 total=10.763525 size=12432
+run=3 code=000 dns=0.000047 connect=0.000210 tls=0.272173 ttfb=0.000000 total=16.745231 size=0
+run=4 code=000 dns=0.000027 connect=0.000159 tls=0.000000 ttfb=7.423066 total=7.423067 size=0
+run=5 code=000 dns=0.000036 connect=0.000174 tls=0.000000 ttfb=7.511691 total=7.511692 size=0
+=== IRAN_SERVER (185.252.86.7) ===
+run=1 code=200 dns=0.001883 connect=0.087205 tls=0.186333 ttfb=0.605924 total=0.607366 size=12432
+run=2 code=200 dns=0.001911 connect=0.083192 tls=0.180256 ttfb=0.666523 total=0.669398 size=12432
+run=3 code=200 dns=0.001768 connect=0.086074 tls=0.183834 ttfb=0.673823 total=0.676278 size=12432
+run=4 code=200 dns=0.002049 connect=0.082269 tls=0.174782 ttfb=0.655720 total=0.657671 size=12432
+run=5 code=200 dns=0.002734 connect=0.086369 tls=0.181529 ttfb=0.851437 total=0.854526 size=12432
+=== VPC_ARAD (103.130.147.109) ===
+run=1 code=200 dns=10.018334 connect=10.097929 tls=10.191868 ttfb=10.664255 total=10.667080 size=12432
+run=2 code=200 dns=0.006021 connect=0.092455 tls=0.195484 ttfb=0.711278 total=0.714256 size=12432
+run=3 code=200 dns=0.005639 connect=0.090656 tls=0.191903 ttfb=0.629061 total=0.631755 size=12432
+run=4 code=200 dns=0.006266 connect=0.085495 tls=0.184711 ttfb=0.642310 total=0.644815 size=12432
+run=5 code=200 dns=0.005758 connect=0.086963 tls=0.200452 ttfb=0.388663 total=0.391245 size=12432
