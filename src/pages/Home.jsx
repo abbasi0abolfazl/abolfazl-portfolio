@@ -1,15 +1,16 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, lazy, Suspense } from 'react';
 import Hero from '../components/portfolio/Hero';
-import About from '../components/portfolio/About';
-import Skills from '../components/portfolio/Skills';
-import Experience from '../components/portfolio/Experience';
-import Projects from '../components/portfolio/Projects';
-import Demos from '../components/portfolio/Demos';
-import GitHubStats from '../components/portfolio/GitHubStats';
-import Education from '../components/portfolio/Education';
-import Contact from '../components/portfolio/Contact';
 import Seo from '../components/Seo';
 import { homeSeo } from '@/lib/seoData';
+
+const About = lazy(() => import('../components/portfolio/About'));
+const Skills = lazy(() => import('../components/portfolio/Skills'));
+const Experience = lazy(() => import('../components/portfolio/Experience'));
+const Projects = lazy(() => import('../components/portfolio/Projects'));
+const Demos = lazy(() => import('../components/portfolio/Demos'));
+const GitHubStats = lazy(() => import('../components/portfolio/GitHubStats'));
+const Education = lazy(() => import('../components/portfolio/Education'));
+const Contact = lazy(() => import('../components/portfolio/Contact'));
 
 export default function Home() {
   useEffect(() => {
@@ -29,14 +30,16 @@ export default function Home() {
     <main>
       <Seo metadata={homeSeo()} />
       <Hero />
-      <About />
-      <Skills />
-      <Experience />
-      <Projects />
-      <Demos />
-      <GitHubStats />
-      <Education />
-      <Contact />
+      <Suspense fallback={null}>
+        <About />
+        <Skills />
+        <Experience />
+        <Projects />
+        <Demos />
+        <GitHubStats />
+        <Education />
+        <Contact />
+      </Suspense>
     </main>
   );
 }
