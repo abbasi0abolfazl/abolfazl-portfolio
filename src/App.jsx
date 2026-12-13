@@ -1,12 +1,13 @@
-import { Toaster as RadixToaster } from "@/components/ui/toaster";
-import { Toaster as SonnerToaster } from "@/components/ui/sonner";
+import { useEffect, lazy, Suspense } from 'react';
 import { QueryClientProvider } from '@tanstack/react-query'
 import { queryClientInstance } from '@/lib/query-client'
 import { BrowserRouter as Router, Route, Routes, useLocation } from 'react-router-dom';
-import { useEffect, lazy, Suspense } from 'react';
 import PageNotFound from './lib/PageNotFound';
 import { ThemeProvider } from '@/lib/ThemeContext';
 import { LanguageProvider, useLang } from '@/lib/LanguageContext';
+
+const RadixToaster = lazy(() => import("@/components/ui/toaster").then(m => ({ default: m.Toaster })));
+const SonnerToaster = lazy(() => import("@/components/ui/sonner").then(m => ({ default: m.Toaster })));
 
 import ErrorBoundary from './components/ErrorBoundary';
 import Layout from './components/portfolio/Layout';
@@ -59,7 +60,7 @@ const AppRoutes = () => (
 function DynamicToaster() {
   const { dir } = useLang();
   return (
-    <>
+    <Suspense fallback={null}>
       <RadixToaster />
       <SonnerToaster
         richColors
@@ -67,7 +68,7 @@ function DynamicToaster() {
         dir={dir}
         closeButton
       />
-    </>
+    </Suspense>
   );
 }
 
