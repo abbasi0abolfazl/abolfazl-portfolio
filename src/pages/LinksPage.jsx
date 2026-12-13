@@ -16,7 +16,7 @@ import {
   ArrowLeft,
   Send,
 } from 'lucide-react';
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 import { Button } from '@/components/ui/button';
 import { toast } from 'sonner';
 import Seo from '@/components/Seo';
@@ -114,7 +114,7 @@ export default function LinksPage() {
 
       <div className="max-w-xl mx-auto space-y-8">
         {/* Profile & Monogram Banner */}
-        <motion.div
+        <m.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
@@ -155,10 +155,10 @@ export default function LinksPage() {
               </div>
             </div>
           </div>
-        </motion.div>
+        </m.div>
 
         {/* Quick Links List */}
-        <motion.div
+        <m.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.5, delay: 0.15 }}
@@ -245,7 +245,7 @@ export default function LinksPage() {
               <ArrowIcon className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
             </div>
           </button>
-        </motion.div>
+        </m.div>
 
         {/* Footer actions */}
         <div className="pt-4 flex items-center justify-center gap-3">

@@ -3,7 +3,7 @@ import { useParams, useNavigate } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, Github, ExternalLink, CheckCircle2 } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 import { getLocalizedProjects } from '@/data/projectsData';
 import { useLang } from '@/lib/LanguageContext';
 import Seo from '@/components/Seo';
@@ -11,7 +11,7 @@ import { homeSeo, projectSeo } from '@/lib/seoData';
 
 function Section({ title, children }) {
   return (
-    <motion.div
+    <m.div
       initial={{ opacity: 0, y: 16 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.4 }}
@@ -22,7 +22,7 @@ function Section({ title, children }) {
         {title}
       </h2>
       {children}
-    </motion.div>
+    </m.div>
   );
 }
 
@@ -84,7 +84,7 @@ export default function ProjectDetail() {
         </button>
 
         {/* Header */}
-        <motion.div
+        <m.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           className="mb-10"
@@ -97,10 +97,10 @@ export default function ProjectDetail() {
             {project.title}
           </h1>
           <p className="text-muted-foreground text-base leading-relaxed">{project.description}</p>
-        </motion.div>
+        </m.div>
 
         {/* Action buttons */}
-        <motion.div
+        <m.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 0.15 }}
@@ -121,7 +121,7 @@ export default function ProjectDetail() {
               </Button>
             </a>
           )}
-        </motion.div>
+        </m.div>
 
         <div className="h-px bg-border/40 mb-10" />
 

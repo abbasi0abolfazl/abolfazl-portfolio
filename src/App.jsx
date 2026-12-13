@@ -1,4 +1,5 @@
 import { useEffect, lazy, Suspense } from 'react';
+import { LazyMotion, domAnimation, MotionConfig } from 'framer-motion';
 import { QueryClientProvider } from '@tanstack/react-query'
 import { queryClientInstance } from '@/lib/query-client'
 import { BrowserRouter as Router, Route, Routes, useLocation } from 'react-router-dom';
@@ -75,7 +76,9 @@ function DynamicToaster() {
 function App() {
   return (
     <ErrorBoundary>
-      <ThemeProvider>
+      <MotionConfig reducedMotion="user">
+        <LazyMotion features={domAnimation}>
+          <ThemeProvider>
         <LanguageProvider>
           <QueryClientProvider client={queryClientInstance}>
             <Router>
@@ -84,7 +87,9 @@ function App() {
             <DynamicToaster />
           </QueryClientProvider>
         </LanguageProvider>
-      </ThemeProvider>
+          </ThemeProvider>
+        </LazyMotion>
+      </MotionConfig>
     </ErrorBoundary>
   )
 }

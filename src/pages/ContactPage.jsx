@@ -18,7 +18,7 @@ import {
   ArrowRight,
   CheckCircle2,
 } from 'lucide-react';
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
@@ -198,7 +198,7 @@ export default function ContactPage() {
         </div>
 
         {/* Page Header */}
-        <motion.div
+        <m.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
@@ -220,10 +220,10 @@ export default function ContactPage() {
           <p className="text-muted-foreground text-sm sm:text-base leading-relaxed">
             {tr('contact_subtitle')}
           </p>
-        </motion.div>
+        </m.div>
 
         {/* Showcase & Sharing Hub */}
-        <motion.div
+        <m.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.1 }}
@@ -307,12 +307,12 @@ export default function ContactPage() {
               </a>
             </div>
           </div>
-        </motion.div>
+        </m.div>
 
         {/* Main Grid: Direct Channels + Interactive Contact Form */}
         <div className="grid lg:grid-cols-12 gap-8 items-start">
           {/* Direct Channels Column (5 cols) */}
-          <motion.div
+          <m.div
             initial={{ opacity: 0, x: isRtl ? 20 : -20 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.5, delay: 0.2 }}
@@ -427,10 +427,10 @@ export default function ContactPage() {
                 </a>
               </div>
             </div>
-          </motion.div>
+          </m.div>
 
           {/* Interactive Contact Form Column (7 cols) */}
-          <motion.div
+          <m.div
             initial={{ opacity: 0, x: isRtl ? -20 : 20 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.5, delay: 0.2 }}
@@ -545,7 +545,7 @@ export default function ContactPage() {
                 </Button>
               </form>
             </div>
-          </motion.div>
+          </m.div>
         </div>
       </div>
     </div>
