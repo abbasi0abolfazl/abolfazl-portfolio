@@ -49,3 +49,34 @@ The full audit result was obtained after the lockfile updates. No `--force` audi
 ## Recommendation
 
 Review and merge this security branch into `perf/public-site-optimization` only after route-level browser regression confirms React Router v7 compatibility. Then synchronize the performance branch with current `main`, regenerate the 24-route sitemap, rerun the complete QA suite, and update the release decision.
+## React Router 7 Browser Regression — 2026-12-13
+
+A Playwright browser regression was executed against the production build generated from this branch using Google Chrome 159.0.8154.58.
+
+- Routes read from the generated sitemap: 23.
+- Viewports: desktop `1440x900` and mobile `390x844`.
+- Route/viewport checks: **46/46 passed**, 0 failed.
+- Client navigation: home → blog, browser back, and browser forward all passed (3/3).
+- Reduced-motion media preference: detected correctly (`prefers-reduced-motion: reduce`).
+- No JavaScript console errors in the isolated route run.
+- No failed asset requests, bad HTTP responses, or Google Fonts requests in the route run.
+- Persian-font checks passed on routes containing Persian text. The English-only `/demos/` page does not need to load Vazirmatn, so the test correctly treats that as not applicable.
+
+### Test Isolation and API Observation
+
+The frontend route test supplied a deterministic test-only response for the local `/api/geo` candidate because Vite preview does not run the site's separate API Worker. The actual production API was checked separately: `GET https://api.abolfazlabbasi.com/geo` returned HTTP 405 (`Method not allowed`), while `GET /health` returned HTTP 200. The repository's `worker/index.js` currently contains a GET handler for `/geo`; this indicates a possible deployed Worker/source drift. The frontend has additional geolocation-provider fallbacks, and this API mismatch is not caused by the dependency update. Track it separately; this test does not claim the geo API integration passed.
+
+### Pre-existing Mobile Horizontal Overflow
+
+Four mobile routes reported document overflow: `/contact/` (394px), `/blog/bert-emotion-classification/` (685px), `/blog/voip-pipeline-asterisk-stt-intent/` (601px), and `/blog/production-grade-ai-video-dubbing-studio/` (634px), at a 390px viewport. The same exact widths were reproduced against the baseline `origin/perf/public-site-optimization` at commit `235a590` using React Router 6. These are pre-existing responsive-layout issues, not regressions introduced by React Router 7. They should be handled in a separate UI-fix task.
+
+### Final Validation Status
+
+- `npm audit --omit=dev`: 0 vulnerabilities.
+- `npm audit`: 0 vulnerabilities after compatible dependency updates.
+- `npm run lint`: PASS.
+- `npm run build`: PASS (23 sitemap URLs generated on this base branch).
+- `npm run typecheck`: FAIL due to numerous existing project-wide errors in dashboard, UI component typings, Vite `ImportMeta` typings, and blog utilities; no related source files were changed here.
+- No merge or production deployment performed.
+
+Detailed sanitized route evidence: `docs/performance/evidence/security-remediation/router7-regression.json`.
