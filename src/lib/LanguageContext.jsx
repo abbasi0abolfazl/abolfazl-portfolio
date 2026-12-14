@@ -8,6 +8,14 @@ function getInitialLanguage() {
     return 'en';
   }
 
+  const host = window.location.hostname;
+  if (host === 'fa.abolfazlabbasi.com') {
+    return 'fa';
+  }
+  if (host === 'abolfazlabbasi.com' || host === 'www.abolfazlabbasi.com') {
+    return 'en';
+  }
+
   // 1. Manual user choice always wins
   try {
     const saved = localStorage.getItem(STORAGE_KEY);
@@ -120,6 +128,17 @@ export function LanguageProvider({ children }) {
       try {
         localStorage.setItem(STORAGE_KEY, validLang);
       } catch {}
+
+      if (typeof window !== 'undefined') {
+        const host = window.location.hostname;
+        const path = `${window.location.pathname}${window.location.search}${window.location.hash}`;
+        if (validLang === 'fa' && (host === 'abolfazlabbasi.com' || host === 'www.abolfazlabbasi.com')) {
+          window.location.assign(`https://fa.abolfazlabbasi.com${path}`);
+        } else if (validLang === 'en' && host === 'fa.abolfazlabbasi.com') {
+          window.location.assign(`https://abolfazlabbasi.com${path}`);
+        }
+      }
+
       return validLang;
     });
   }, []);
