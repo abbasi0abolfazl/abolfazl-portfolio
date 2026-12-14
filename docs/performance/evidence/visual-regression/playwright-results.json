@@ -1,0 +1,738 @@
+[
+  {
+    "viewport": "desktop",
+    "route": "/",
+    "googleFontRequests": 0,
+    "localFontLoaded": true,
+    "failedRequests": [
+      {
+        "url": "http://localhost:4173/api/geo",
+        "status": 404
+      }
+    ],
+    "consoleErrors": [],
+    "overflow": false,
+    "textLength": 9089,
+    "title": "Abolfazl Abbasi | AI Systems Engineer & Quant Developer"
+  },
+  {
+    "viewport": "desktop",
+    "route": "/contact/",
+    "googleFontRequests": 0,
+    "localFontLoaded": false,
+    "failedRequests": [
+      {
+        "url": "http://localhost:4173/api/geo",
+        "status": 404
+      }
+    ],
+    "consoleErrors": [],
+    "overflow": false,
+    "textLength": 1489,
+    "title": "Contact Abolfazl Abbasi | AI Systems Engineer & Quant Developer"
+  },
+  {
+    "viewport": "desktop",
+    "route": "/links/",
+    "googleFontRequests": 0,
+    "localFontLoaded": true,
+    "failedRequests": [
+      {
+        "url": "http://localhost:4173/api/geo",
+        "status": 404
+      }
+    ],
+    "consoleErrors": [],
+    "overflow": false,
+    "textLength": 1316,
+    "title": "Links & Socials | Abolfazl Abbasi"
+  },
+  {
+    "viewport": "desktop",
+    "route": "/blog/",
+    "googleFontRequests": 0,
+    "localFontLoaded": true,
+    "failedRequests": [
+      {
+        "url": "http://localhost:4173/api/geo",
+        "status": 404
+      }
+    ],
+    "consoleErrors": [],
+    "overflow": false,
+    "textLength": 3758,
+    "title": "AI & Quant Engineering Notes | Abolfazl Abbasi"
+  },
+  {
+    "viewport": "desktop",
+    "route": "/demos/",
+    "googleFontRequests": 0,
+    "localFontLoaded": true,
+    "failedRequests": [
+      {
+        "url": "http://localhost:4173/api/geo",
+        "status": 404
+      }
+    ],
+    "consoleErrors": [],
+    "overflow": false,
+    "textLength": 790,
+    "title": "AI Project Case Studies | Abolfazl Abbasi"
+  },
+  {
+    "viewport": "desktop",
+    "route": "/blog/hash-vs-encryption-vs-encoding/",
+    "googleFontRequests": 0,
+    "localFontLoaded": true,
+    "failedRequests": [
+      {
+        "url": "http://localhost:4173/api/geo",
+        "status": 404
+      }
+    ],
+    "consoleErrors": [],
+    "overflow": false,
+    "textLength": 8419,
+    "title": "Hash vs Encryption vs Encoding: A Technical Deep Dive | Abolfazl Abbasi"
+  },
+  {
+    "viewport": "desktop",
+    "route": "/blog/building-a-modular-social-media-data-aggregator/",
+    "googleFontRequests": 0,
+    "localFontLoaded": true,
+    "failedRequests": [
+      {
+        "url": "http://localhost:4173/api/geo",
+        "status": 404
+      }
+    ],
+    "consoleErrors": [],
+    "overflow": false,
+    "textLength": 9815,
+    "title": "Building a Resilient X (Twitter) Crawler Bot | Abolfazl Abbasi"
+  },
+  {
+    "viewport": "desktop",
+    "route": "/blog/bert-emotion-classification/",
+    "googleFontRequests": 0,
+    "localFontLoaded": true,
+    "failedRequests": [
+      {
+        "url": "http://localhost:4173/api/geo",
+        "status": 404
+      }
+    ],
+    "consoleErrors": [],
+    "overflow": false,
+    "textLength": 8699,
+    "title": "Fine-tuning BERT for Multi-label Emotion Classification: 8 Emotions, 3 Polarities, Persian Text | Abolfazl Abbasi"
+  },
+  {
+    "viewport": "desktop",
+    "route": "/blog/rag-persian-legal-documents/",
+    "googleFontRequests": 0,
+    "localFontLoaded": true,
+    "failedRequests": [
+      {
+        "url": "http://localhost:4173/api/geo",
+        "status": 404
+      }
+    ],
+    "consoleErrors": [],
+    "overflow": false,
+    "textLength": 10905,
+    "title": "Building a RAG Chatbot Over Persian Legal Documents: Chunking, Retrieval, and Hallucination Control | Abolfazl Abbasi"
+  },
+  {
+    "viewport": "desktop",
+    "route": "/blog/yolov8-candlestick-chart-patterns/",
+    "googleFontRequests": 0,
+    "localFontLoaded": true,
+    "failedRequests": [
+      {
+        "url": "http://localhost:4173/api/geo",
+        "status": 404
+      }
+    ],
+    "consoleErrors": [],
+    "overflow": false,
+    "textLength": 2239,
+    "title": "YOLOv8 for Candlestick Patterns: A FintechPlus Case Study | Abolfazl Abbasi"
+  },
+  {
+    "viewport": "desktop",
+    "route": "/blog/voip-pipeline-asterisk-stt-intent/",
+    "googleFontRequests": 0,
+    "localFontLoaded": true,
+    "failedRequests": [
+      {
+        "url": "http://localhost:4173/api/geo",
+        "status": 404
+      }
+    ],
+    "consoleErrors": [],
+    "overflow": false,
+    "textLength": 12722,
+    "title": "Building a VoIP Intelligence Pipeline: Asterisk → STT → Summarization & Intent Classification | Abolfazl Abbasi"
+  },
+  {
+    "viewport": "desktop",
+    "route": "/blog/redis-news-suspension-forex-bot/",
+    "googleFontRequests": 0,
+    "localFontLoaded": true,
+    "failedRequests": [
+      {
+        "url": "http://localhost:4173/api/geo",
+        "status": 404
+      }
+    ],
+    "consoleErrors": [],
+    "overflow": false,
+    "textLength": 13619,
+    "title": "Redis-Cached News Suspension for a Forex Trading Bot: Pausing Trades Before High-Impact Events | Abolfazl Abbasi"
+  },
+  {
+    "viewport": "desktop",
+    "route": "/blog/production-grade-ai-video-dubbing-studio/",
+    "googleFontRequests": 0,
+    "localFontLoaded": true,
+    "failedRequests": [
+      {
+        "url": "http://localhost:4173/api/geo",
+        "status": 404
+      }
+    ],
+    "consoleErrors": [],
+    "overflow": false,
+    "textLength": 13412,
+    "title": "Architecting a Production-Grade AI Video Dubbing Studio: Speech Extraction, Neural TTS, and Subpath Proxy Routing | Abolfazl Abbasi"
+  },
+  {
+    "viewport": "desktop",
+    "route": "/projects/ai-dubbing-studio/",
+    "googleFontRequests": 0,
+    "localFontLoaded": true,
+    "failedRequests": [
+      {
+        "url": "http://localhost:4173/api/geo",
+        "status": 404
+      }
+    ],
+    "consoleErrors": [],
+    "overflow": false,
+    "textLength": 3118,
+    "title": "استودیو دوبله خودکار و بومی‌سازی ویدیو با هوش مصنوعی | Abolfazl Abbasi"
+  },
+  {
+    "viewport": "desktop",
+    "route": "/projects/social-media-intelligence-platform/",
+    "googleFontRequests": 0,
+    "localFontLoaded": true,
+    "failedRequests": [
+      {
+        "url": "http://localhost:4173/api/geo",
+        "status": 404
+      }
+    ],
+    "consoleErrors": [],
+    "overflow": false,
+    "textLength": 2581,
+    "title": "پلتفرم کاوش هوشمند شبکه‌های اجتماعی | Abolfazl Abbasi"
+  },
+  {
+    "viewport": "desktop",
+    "route": "/projects/sentiment-emotion-detection/",
+    "googleFontRequests": 0,
+    "localFontLoaded": true,
+    "failedRequests": [
+      {
+        "url": "http://localhost:4173/api/geo",
+        "status": 404
+      }
+    ],
+    "consoleErrors": [],
+    "overflow": false,
+    "textLength": 2301,
+    "title": "سامانه تحلیل سنتیمنت و طبقه‌بندی احساسات متون فارسی | Abolfazl Abbasi"
+  },
+  {
+    "viewport": "desktop",
+    "route": "/projects/chart-pattern-detector/",
+    "googleFontRequests": 0,
+    "localFontLoaded": true,
+    "failedRequests": [
+      {
+        "url": "http://localhost:4173/api/geo",
+        "status": 404
+      }
+    ],
+    "consoleErrors": [],
+    "overflow": false,
+    "textLength": 1984,
+    "title": "خط لوله تشخیص الگوهای کندل‌استیک با YOLOv8 | Abolfazl Abbasi"
+  },
+  {
+    "viewport": "desktop",
+    "route": "/projects/forex-trading-bot/",
+    "googleFontRequests": 0,
+    "localFontLoaded": true,
+    "failedRequests": [
+      {
+        "url": "http://localhost:4173/api/geo",
+        "status": 404
+      }
+    ],
+    "consoleErrors": [],
+    "overflow": false,
+    "textLength": 2351,
+    "title": "سیستم معاملاتی خودکار و موتور مدیریت ریسک فارکس | Abolfazl Abbasi"
+  },
+  {
+    "viewport": "desktop",
+    "route": "/projects/fxbrain/",
+    "googleFontRequests": 0,
+    "localFontLoaded": true,
+    "failedRequests": [
+      {
+        "url": "http://localhost:4173/api/geo",
+        "status": 404
+      }
+    ],
+    "consoleErrors": [],
+    "overflow": false,
+    "textLength": 1833,
+    "title": "پلتفرم تصمیم‌یار و تحلیل بازارهای مالی FXBrain | Abolfazl Abbasi"
+  },
+  {
+    "viewport": "desktop",
+    "route": "/projects/interactive-cv-agent/",
+    "googleFontRequests": 0,
+    "localFontLoaded": true,
+    "failedRequests": [
+      {
+        "url": "http://localhost:4173/api/geo",
+        "status": 404
+      }
+    ],
+    "consoleErrors": [],
+    "overflow": false,
+    "textLength": 2056,
+    "title": "ایجنت هوشمند تعاملی بررسی سوابق و رزومه مهندسی | Abolfazl Abbasi"
+  },
+  {
+    "viewport": "desktop",
+    "route": "/projects/nety/",
+    "googleFontRequests": 0,
+    "localFontLoaded": true,
+    "failedRequests": [
+      {
+        "url": "http://localhost:4173/api/geo",
+        "status": 404
+      }
+    ],
+    "consoleErrors": [],
+    "overflow": false,
+    "textLength": 1875,
+    "title": "سیستم مانیتورینگ بلادرنگ شبکه و سرور Nety | Abolfazl Abbasi"
+  },
+  {
+    "viewport": "desktop",
+    "route": "/projects/ai-itinerary-generator/",
+    "googleFontRequests": 0,
+    "localFontLoaded": true,
+    "failedRequests": [
+      {
+        "url": "http://localhost:4173/api/geo",
+        "status": 404
+      }
+    ],
+    "consoleErrors": [],
+    "overflow": false,
+    "textLength": 1965,
+    "title": "موتور سرورلس تولید برنامه سفر با هوش مصنوعی | Abolfazl Abbasi"
+  },
+  {
+    "viewport": "desktop",
+    "route": "/projects/cafebot/",
+    "googleFontRequests": 0,
+    "localFontLoaded": true,
+    "failedRequests": [
+      {
+        "url": "http://localhost:4173/api/geo",
+        "status": 404
+      }
+    ],
+    "consoleErrors": [],
+    "overflow": false,
+    "textLength": 2065,
+    "title": "ربات هوشمند سفارش‌گیری گفتگو‌محور کافه‌بات | Abolfazl Abbasi"
+  },
+  {
+    "viewport": "mobile",
+    "route": "/",
+    "googleFontRequests": 0,
+    "localFontLoaded": true,
+    "failedRequests": [
+      {
+        "url": "http://localhost:4173/api/geo",
+        "status": 404
+      }
+    ],
+    "consoleErrors": [],
+    "overflow": false,
+    "textLength": 8965,
+    "title": "Abolfazl Abbasi | AI Systems Engineer & Quant Developer"
+  },
+  {
+    "viewport": "mobile",
+    "route": "/contact/",
+    "googleFontRequests": 0,
+    "localFontLoaded": false,
+    "failedRequests": [
+      {
+        "url": "http://localhost:4173/api/geo",
+        "status": 404
+      }
+    ],
+    "consoleErrors": [],
+    "overflow": true,
+    "textLength": 1365,
+    "title": "Contact Abolfazl Abbasi | AI Systems Engineer & Quant Developer"
+  },
+  {
+    "viewport": "mobile",
+    "route": "/links/",
+    "googleFontRequests": 0,
+    "localFontLoaded": true,
+    "failedRequests": [
+      {
+        "url": "http://localhost:4173/api/geo",
+        "status": 404
+      }
+    ],
+    "consoleErrors": [],
+    "overflow": false,
+    "textLength": 1192,
+    "title": "Links & Socials | Abolfazl Abbasi"
+  },
+  {
+    "viewport": "mobile",
+    "route": "/blog/",
+    "googleFontRequests": 0,
+    "localFontLoaded": true,
+    "failedRequests": [
+      {
+        "url": "http://localhost:4173/api/geo",
+        "status": 404
+      }
+    ],
+    "consoleErrors": [],
+    "overflow": false,
+    "textLength": 3634,
+    "title": "AI & Quant Engineering Notes | Abolfazl Abbasi"
+  },
+  {
+    "viewport": "mobile",
+    "route": "/demos/",
+    "googleFontRequests": 0,
+    "localFontLoaded": true,
+    "failedRequests": [
+      {
+        "url": "http://localhost:4173/api/geo",
+        "status": 404
+      }
+    ],
+    "consoleErrors": [],
+    "overflow": false,
+    "textLength": 603,
+    "title": "AI Project Case Studies | Abolfazl Abbasi"
+  },
+  {
+    "viewport": "mobile",
+    "route": "/blog/hash-vs-encryption-vs-encoding/",
+    "googleFontRequests": 0,
+    "localFontLoaded": true,
+    "failedRequests": [
+      {
+        "url": "http://localhost:4173/api/geo",
+        "status": 404
+      }
+    ],
+    "consoleErrors": [],
+    "overflow": true,
+    "textLength": 7813,
+    "title": "Hash vs Encryption vs Encoding: A Technical Deep Dive | Abolfazl Abbasi"
+  },
+  {
+    "viewport": "mobile",
+    "route": "/blog/building-a-modular-social-media-data-aggregator/",
+    "googleFontRequests": 0,
+    "localFontLoaded": true,
+    "failedRequests": [
+      {
+        "url": "http://localhost:4173/api/geo",
+        "status": 404
+      }
+    ],
+    "consoleErrors": [],
+    "overflow": true,
+    "textLength": 9268,
+    "title": "Building a Resilient X (Twitter) Crawler Bot | Abolfazl Abbasi"
+  },
+  {
+    "viewport": "mobile",
+    "route": "/blog/bert-emotion-classification/",
+    "googleFontRequests": 0,
+    "localFontLoaded": true,
+    "failedRequests": [
+      {
+        "url": "http://localhost:4173/api/geo",
+        "status": 404
+      }
+    ],
+    "consoleErrors": [],
+    "overflow": true,
+    "textLength": 8357,
+    "title": "Fine-tuning BERT for Multi-label Emotion Classification: 8 Emotions, 3 Polarities, Persian Text | Abolfazl Abbasi"
+  },
+  {
+    "viewport": "mobile",
+    "route": "/blog/rag-persian-legal-documents/",
+    "googleFontRequests": 0,
+    "localFontLoaded": true,
+    "failedRequests": [
+      {
+        "url": "http://localhost:4173/api/geo",
+        "status": 404
+      }
+    ],
+    "consoleErrors": [],
+    "overflow": true,
+    "textLength": 10403,
+    "title": "Building a RAG Chatbot Over Persian Legal Documents: Chunking, Retrieval, and Hallucination Control | Abolfazl Abbasi"
+  },
+  {
+    "viewport": "mobile",
+    "route": "/blog/yolov8-candlestick-chart-patterns/",
+    "googleFontRequests": 0,
+    "localFontLoaded": true,
+    "failedRequests": [
+      {
+        "url": "http://localhost:4173/api/geo",
+        "status": 404
+      }
+    ],
+    "consoleErrors": [],
+    "overflow": true,
+    "textLength": 2010,
+    "title": "YOLOv8 for Candlestick Patterns: A FintechPlus Case Study | Abolfazl Abbasi"
+  },
+  {
+    "viewport": "mobile",
+    "route": "/blog/voip-pipeline-asterisk-stt-intent/",
+    "googleFontRequests": 0,
+    "localFontLoaded": true,
+    "failedRequests": [
+      {
+        "url": "http://localhost:4173/api/geo",
+        "status": 404
+      }
+    ],
+    "consoleErrors": [],
+    "overflow": true,
+    "textLength": 12334,
+    "title": "Building a VoIP Intelligence Pipeline: Asterisk → STT → Summarization & Intent Classification | Abolfazl Abbasi"
+  },
+  {
+    "viewport": "mobile",
+    "route": "/blog/redis-news-suspension-forex-bot/",
+    "googleFontRequests": 0,
+    "localFontLoaded": true,
+    "failedRequests": [
+      {
+        "url": "http://localhost:4173/api/geo",
+        "status": 404
+      }
+    ],
+    "consoleErrors": [],
+    "overflow": true,
+    "textLength": 13093,
+    "title": "Redis-Cached News Suspension for a Forex Trading Bot: Pausing Trades Before High-Impact Events | Abolfazl Abbasi"
+  },
+  {
+    "viewport": "mobile",
+    "route": "/blog/production-grade-ai-video-dubbing-studio/",
+    "googleFontRequests": 0,
+    "localFontLoaded": true,
+    "failedRequests": [
+      {
+        "url": "http://localhost:4173/api/geo",
+        "status": 404
+      }
+    ],
+    "consoleErrors": [],
+    "overflow": true,
+    "textLength": 12309,
+    "title": "Architecting a Production-Grade AI Video Dubbing Studio: Speech Extraction, Neural TTS, and Subpath Proxy Routing | Abolfazl Abbasi"
+  },
+  {
+    "viewport": "mobile",
+    "route": "/projects/ai-dubbing-studio/",
+    "googleFontRequests": 0,
+    "localFontLoaded": true,
+    "failedRequests": [
+      {
+        "url": "http://localhost:4173/api/geo",
+        "status": 404
+      }
+    ],
+    "consoleErrors": [],
+    "overflow": false,
+    "textLength": 2994,
+    "title": "استودیو دوبله خودکار و بومی‌سازی ویدیو با هوش مصنوعی | Abolfazl Abbasi"
+  },
+  {
+    "viewport": "mobile",
+    "route": "/projects/social-media-intelligence-platform/",
+    "googleFontRequests": 0,
+    "localFontLoaded": true,
+    "failedRequests": [
+      {
+        "url": "http://localhost:4173/api/geo",
+        "status": 404
+      }
+    ],
+    "consoleErrors": [],
+    "overflow": false,
+    "textLength": 2457,
+    "title": "پلتفرم کاوش هوشمند شبکه‌های اجتماعی | Abolfazl Abbasi"
+  },
+  {
+    "viewport": "mobile",
+    "route": "/projects/sentiment-emotion-detection/",
+    "googleFontRequests": 0,
+    "localFontLoaded": true,
+    "failedRequests": [
+      {
+        "url": "http://localhost:4173/api/geo",
+        "status": 404
+      }
+    ],
+    "consoleErrors": [],
+    "overflow": false,
+    "textLength": 2177,
+    "title": "سامانه تحلیل سنتیمنت و طبقه‌بندی احساسات متون فارسی | Abolfazl Abbasi"
+  },
+  {
+    "viewport": "mobile",
+    "route": "/projects/chart-pattern-detector/",
+    "googleFontRequests": 0,
+    "localFontLoaded": true,
+    "failedRequests": [
+      {
+        "url": "http://localhost:4173/api/geo",
+        "status": 404
+      }
+    ],
+    "consoleErrors": [],
+    "overflow": false,
+    "textLength": 1860,
+    "title": "خط لوله تشخیص الگوهای کندل‌استیک با YOLOv8 | Abolfazl Abbasi"
+  },
+  {
+    "viewport": "mobile",
+    "route": "/projects/forex-trading-bot/",
+    "googleFontRequests": 0,
+    "localFontLoaded": true,
+    "failedRequests": [
+      {
+        "url": "http://localhost:4173/api/geo",
+        "status": 404
+      }
+    ],
+    "consoleErrors": [],
+    "overflow": false,
+    "textLength": 2227,
+    "title": "سیستم معاملاتی خودکار و موتور مدیریت ریسک فارکس | Abolfazl Abbasi"
+  },
+  {
+    "viewport": "mobile",
+    "route": "/projects/fxbrain/",
+    "googleFontRequests": 0,
+    "localFontLoaded": true,
+    "failedRequests": [
+      {
+        "url": "http://localhost:4173/api/geo",
+        "status": 404
+      }
+    ],
+    "consoleErrors": [],
+    "overflow": false,
+    "textLength": 1709,
+    "title": "پلتفرم تصمیم‌یار و تحلیل بازارهای مالی FXBrain | Abolfazl Abbasi"
+  },
+  {
+    "viewport": "mobile",
+    "route": "/projects/interactive-cv-agent/",
+    "googleFontRequests": 0,
+    "localFontLoaded": true,
+    "failedRequests": [
+      {
+        "url": "http://localhost:4173/api/geo",
+        "status": 404
+      }
+    ],
+    "consoleErrors": [],
+    "overflow": false,
+    "textLength": 1932,
+    "title": "ایجنت هوشمند تعاملی بررسی سوابق و رزومه مهندسی | Abolfazl Abbasi"
+  },
+  {
+    "viewport": "mobile",
+    "route": "/projects/nety/",
+    "googleFontRequests": 0,
+    "localFontLoaded": true,
+    "failedRequests": [
+      {
+        "url": "http://localhost:4173/api/geo",
+        "status": 404
+      }
+    ],
+    "consoleErrors": [],
+    "overflow": false,
+    "textLength": 1751,
+    "title": "سیستم مانیتورینگ بلادرنگ شبکه و سرور Nety | Abolfazl Abbasi"
+  },
+  {
+    "viewport": "mobile",
+    "route": "/projects/ai-itinerary-generator/",
+    "googleFontRequests": 0,
+    "localFontLoaded": true,
+    "failedRequests": [
+      {
+        "url": "http://localhost:4173/api/geo",
+        "status": 404
+      }
+    ],
+    "consoleErrors": [],
+    "overflow": false,
+    "textLength": 1841,
+    "title": "موتور سرورلس تولید برنامه سفر با هوش مصنوعی | Abolfazl Abbasi"
+  },
+  {
+    "viewport": "mobile",
+    "route": "/projects/cafebot/",
+    "googleFontRequests": 0,
+    "localFontLoaded": true,
+    "failedRequests": [
+      {
+        "url": "http://localhost:4173/api/geo",
+        "status": 404
+      }
+    ],
+    "consoleErrors": [],
+    "overflow": false,
+    "textLength": 1941,
+    "title": "ربات هوشمند سفارش‌گیری گفتگو‌محور کافه‌بات | Abolfazl Abbasi"
+  }
+]

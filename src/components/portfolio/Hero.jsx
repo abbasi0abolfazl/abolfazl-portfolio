@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 import { ArrowDown, FileText, Send, Sparkles, CheckCircle2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { toast } from 'sonner'; 
@@ -102,14 +102,14 @@ export default function Hero() {
       <div className="mesh-gradient absolute inset-0 pointer-events-none" />
       
       <div className="relative z-10 text-center px-4 max-w-4xl mx-auto space-y-6">
-        <motion.div
+        <m.div
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
           className="space-y-6"
         >
           {/* Brand Moniker Pill */}
-          <motion.div
+          <m.div
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.5 }}
@@ -119,10 +119,10 @@ export default function Hero() {
             <span className="font-bold">{info.moniker}</span>
             <span className="opacity-40">•</span>
             <span>{info.tagline}</span>
-          </motion.div>
+          </m.div>
 
           {/* Name & Identity */}
-          <motion.h1
+          <m.h1
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
@@ -131,7 +131,7 @@ export default function Hero() {
             <span className="block text-4xl sm:text-6xl md:text-7xl font-extrabold">{info.firstName}</span>
             <span className="block text-3xl sm:text-5xl md:text-6xl text-foreground/85 mt-2">{info.lastName}</span>
             <span className="sr-only"> — {info.moniker}: {info.tagline}</span>
-          </motion.h1>
+          </m.h1>
 
           {/* Dynamic rotating typewriter title */}
           <div className="h-10 flex items-center justify-center">
@@ -142,17 +142,17 @@ export default function Hero() {
           </div>
 
           {/* Subtitle / Value proposition */}
-          <motion.p
+          <m.p
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.3 }}
             className="text-muted-foreground text-base sm:text-lg md:text-xl max-w-2xl mx-auto leading-relaxed"
           >
             {info.description}
-          </motion.p>
+          </m.p>
 
           {/* Social Proof / Stats Bar */}
-          <motion.div
+          <m.div
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.4 }}
@@ -174,7 +174,7 @@ export default function Hero() {
               <div className="text-xl sm:text-2xl font-extrabold text-foreground">{tr('stats_experience_num')}</div>
               <div className="text-[11px] text-muted-foreground mt-0.5">{tr('stats_experience_label')}</div>
             </div>
-          </motion.div>
+          </m.div>
 
           {/* CTA Buttons */}
           <div className="flex flex-wrap justify-center gap-3 pt-2">
@@ -204,9 +204,9 @@ export default function Hero() {
               {info.buttons.downloadCV.text}
             </Button>
           </div>
-        </motion.div>
+        </m.div>
 
-        <motion.div
+        <m.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 1.2 }}
@@ -219,7 +219,7 @@ export default function Hero() {
           >
             <ArrowDown className="w-5 h-5" />
           </button>
-        </motion.div>
+        </m.div>
       </div>
     </section>
   );

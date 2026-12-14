@@ -1,0 +1,29 @@
+=== / ===
+HTTP/2 200 
+content-type: text/html
+cache-control: max-age=0, no-cache, no-store, must-revalidate
+cf-cache-status: DYNAMIC
+content-encoding: br
+=== /blog ===
+HTTP/2 301 
+cf-cache-status: DYNAMIC
+=== /demos ===
+HTTP/2 301 
+cf-cache-status: DYNAMIC
+=== /contact ===
+HTTP/2 301 
+cf-cache-status: DYNAMIC
+=== /assets/index-5cW_Sgl9.js ===
+HTTP/2 200 
+content-type: application/javascript
+content-length: 195309
+cache-control: public, max-age=31536000
+content-encoding: br
+cf-cache-status: HIT
+=== /assets/index-CBdQAUii.css ===
+HTTP/2 200 
+content-type: text/css
+content-length: 15903
+cache-control: public, max-age=31536000
+content-encoding: br
+cf-cache-status: MISS

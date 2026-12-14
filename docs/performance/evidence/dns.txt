@@ -1,0 +1,38 @@
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 63190
+;; flags: qr rd ra; QUERY: 1, ANSWER: 2, AUTHORITY: 0, ADDITIONAL: 1
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags:; udp: 1232
+;; QUESTION SECTION:
+;abolfazlabbasi.com.		IN	A
+
+;; ANSWER SECTION:
+abolfazlabbasi.com.	95	IN	A	188.114.96.3
+abolfazlabbasi.com.	95	IN	A	188.114.97.3
+
+;; Query time: 14 msec
+;; SERVER: 192.168.10.1#53(192.168.10.1) (UDP)
+;; WHEN: Sat Dec 12 21:23:12 +0330 2026
+;; MSG SIZE  rcvd: 79
+
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 59139
+;; flags: qr rd ra; QUERY: 1, ANSWER: 2, AUTHORITY: 0, ADDITIONAL: 1
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags:; udp: 1232
+;; QUESTION SECTION:
+;abolfazlabbasi.com.		IN	AAAA
+
+;; ANSWER SECTION:
+abolfazlabbasi.com.	300	IN	AAAA	2a06:98c1:3121::3
+abolfazlabbasi.com.	300	IN	AAAA	2a06:98c1:3120::3
+
+;; Query time: 99 msec
+;; SERVER: 192.168.10.1#53(192.168.10.1) (UDP)
+;; WHEN: Sat Dec 12 21:23:12 +0330 2026
+;; MSG SIZE  rcvd: 103
+
+abolfazlabbasi.com.	86400	IN	NS	coraline.ns.cloudflare.com.
+abolfazlabbasi.com.	86400	IN	NS	guy.ns.cloudflare.com.

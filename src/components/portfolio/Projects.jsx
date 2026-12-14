@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { Github, ArrowRight, ArrowLeft } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 import SectionHeading from './SectionHeading';
 import { getLocalizedProjects } from '@/data/projectsData';
 import { useLang } from '@/lib/LanguageContext';
@@ -21,7 +21,7 @@ export default function Projects() {
 
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {featuredProjects.map((project, index) => (
-            <motion.div
+            <m.div
               key={project.id}
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -88,7 +88,7 @@ export default function Projects() {
                   </div>
                 </div>
               </div>
-            </motion.div>
+            </m.div>
           ))}
         </div>
       </div>
