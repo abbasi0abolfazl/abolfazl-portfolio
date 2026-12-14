@@ -99,6 +99,12 @@ export function LanguageProvider({ children }) {
           // ipwho.is returns country_code, others return country
           const country = (data.country || data.country_code || '').toUpperCase();
           if (country === 'IR' && isMounted) {
+            const host = window.location.hostname;
+            if (host === 'abolfazlabbasi.com' || host === 'www.abolfazlabbasi.com') {
+              const path = `${window.location.pathname}${window.location.search}${window.location.hash}`;
+              window.location.replace(`https://fa.abolfazlabbasi.com${path}`);
+              return;
+            }
             setLangState('fa');
             break;
           } else if (country && country !== 'IR' && isMounted) {
