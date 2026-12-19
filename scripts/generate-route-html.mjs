@@ -61,9 +61,14 @@ async function getPosts() {
 
 function renderSeo(metadata) {
   const schema = JSON.stringify(metadata.schema || {}).replace(/</g, '\\u003c');
+  const enUrl = metadata.canonical || 'https://abolfazlabbasi.com/';
+  const faUrl = enUrl.replace('https://abolfazlabbasi.com', 'https://fa.abolfazlabbasi.com');
   return `    <title data-seo="title">${escapeHtml(metadata.title)}</title>
     <meta data-seo="description" name="description" content="${escapeHtml(metadata.description)}" />
-    <link data-seo="canonical" rel="canonical" href="${escapeHtml(metadata.canonical)}" />
+    <link data-seo="canonical" rel="canonical" href="${escapeHtml(enUrl)}" />
+    <link data-seo="hreflang-en" rel="alternate" hreflang="en" href="${escapeHtml(enUrl)}" />
+    <link data-seo="hreflang-fa" rel="alternate" hreflang="fa" href="${escapeHtml(faUrl)}" />
+    <link data-seo="hreflang-default" rel="alternate" hreflang="x-default" href="${escapeHtml(enUrl)}" />
 
     <!-- Open Graph -->
     <meta data-seo="og:title" property="og:title" content="${escapeHtml(metadata.title)}" />
@@ -171,7 +176,7 @@ function buildPostDetailBody(post) {
         <p><strong>${escapeHtml(post.excerpt)}</strong></p>
         <hr />
         <div style="white-space: pre-wrap; font-family: inherit;">
-          ${escapeHtml(post.body.slice(0, 3000))}...
+          ${escapeHtml(post.body)}
         </div>
       </div>
     </article>
@@ -309,7 +314,13 @@ await writeRoute(template, '/', homeSeo(), buildHomeBody(projects, posts));
 await writeRoute(template, '/contact', contactSeo(), buildContactBody());
 await writeRoute(template, '/links', linksSeo(), buildLinksBody());
 await writeRoute(template, '/blog', blogIndexSeo(), buildBlogIndexBody(posts));
-await writeRoute(template, '/demos', demosSeo(), '');
+await writeRoute(template, '/demos', demosSeo(), `
+  <header style="padding: 2rem 1rem; max-width: 1000px; margin: auto;">
+    <h1>Interactive AI Demos | Abolfazl Abbasi</h1>
+    <p>Live interactive demonstrations of AI systems, LLM pipelines, and quantitative engineering tools.</p>
+    <nav><a href="/">Home</a> | <a href="/blog">Blog</a> | <a href="/links">Links</a> | <a href="/contact">Contact</a></nav>
+  </header>
+`);
 
 await Promise.all(projects.map((project) => writeRoute(template, `/projects/${project.id}`, projectSeo(project), buildProjectDetailBody(project))));
 await Promise.all(posts.map((post) => writeRoute(template, `/blog/${post.slug}`, postSeo(post), buildPostDetailBody(post))));
