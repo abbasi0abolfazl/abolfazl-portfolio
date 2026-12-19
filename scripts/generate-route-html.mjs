@@ -105,10 +105,14 @@ async function getPosts() {
   }));
 }
 
+function ensureTrailingSlash(url) {
+  return url.endsWith('/') ? url : `${url}/`;
+}
+
 function renderSeo(metadata, hasFaTranslation = true) {
   const schema = JSON.stringify(metadata.schema || {}).replace(/</g, '\\u003c');
-  const enUrl = metadata.canonical || 'https://abolfazlabbasi.com/';
-  const faUrl = enUrl.replace('https://abolfazlabbasi.com', 'https://fa.abolfazlabbasi.com');
+  const enUrl = ensureTrailingSlash(metadata.canonical || 'https://abolfazlabbasi.com/');
+  const faUrl = ensureTrailingSlash(enUrl.replace('https://abolfazlabbasi.com', 'https://fa.abolfazlabbasi.com'));
   const canonicalUrl = siteLang === 'fa' && hasFaTranslation ? faUrl : enUrl;
   const hreflangTags = hasFaTranslation
     ? `    <link data-seo="hreflang-en" rel="alternate" hreflang="en" href="${escapeHtml(enUrl)}" />

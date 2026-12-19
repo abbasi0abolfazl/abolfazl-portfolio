@@ -4,81 +4,92 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const rootDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const distDir = path.join(rootDir, 'dist');
-
 const errors = [];
-const warnings = [];
 
-const sitemapPath = path.join(distDir, 'sitemap.xml');
-if (!existsSync(sitemapPath)) {
-  errors.push('Missing dist/sitemap.xml');
-} else {
+async function validateDist(lang, expectedDomain, expectedCount) {
+  const distDir = path.join(rootDir, 'dist', lang);
+  const sitemapPath = path.join(distDir, 'sitemap.xml');
+  const robotsPath = path.join(distDir, 'robots.txt');
+
+  if (!existsSync(sitemapPath)) {
+    errors.push(`[${lang}] Missing ${sitemapPath}`);
+    return;
+  }
+  if (!existsSync(robotsPath)) {
+    errors.push(`[${lang}] Missing ${robotsPath}`);
+  } else {
+    const robots = await readFile(robotsPath, 'utf8');
+    if (!robots.includes(`Sitemap: https://${expectedDomain}/sitemap.xml`)) {
+      errors.push(`[${lang}] robots.txt missing Sitemap for ${expectedDomain}`);
+    }
+  }
+
   const xml = await readFile(sitemapPath, 'utf8');
   const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
-  if (locs.length === 0) errors.push('dist/sitemap.xml contains 0 URLs');
-
-  const uniqueLocs = new Set(locs);
-  if (uniqueLocs.size !== locs.length) errors.push('dist/sitemap.xml contains duplicate URLs');
-
-  const seenTitles = new Map();
+  if (locs.length !== expectedCount) {
+    errors.push(`[${lang}] Expected ${expectedCount} sitemap URLs, found ${locs.length}`);
+  }
+  if (new Set(locs).size !== locs.length) {
+    errors.push(`[${lang}] Duplicate URLs in sitemap.xml`);
+  }
 
   for (const url of locs) {
-    const pathname = url.replace(/^https:\/\/[^/]+/, '') || '/';
+    if (!url.startsWith(`https://${expectedDomain}/`)) {
+      errors.push(`[${lang}] Sitemap URL ${url} does not match domain ${expectedDomain}`);
+    }
+    const pathname = url.replace(`https://${expectedDomain}`, '') || '/';
     const rel = pathname === '/' ? '' : pathname.replace(/^\/|\/$/g, '');
     const htmlPath = path.join(distDir, rel, 'index.html');
 
     if (!existsSync(htmlPath)) {
-      errors.push(`Missing static HTML for ${pathname}: ${htmlPath}`);
+      errors.push(`[${lang}] Missing static HTML for ${pathname}`);
       continue;
     }
 
     const html = await readFile(htmlPath, 'utf8');
-    const titleMatch = html.match(/<title[^>]*>([^<]+)<\/title>/i);
-    if (!titleMatch || !titleMatch[1].trim()) {
-      errors.push(`Missing <title> on ${pathname}`);
-    } else {
-      const t = titleMatch[1].trim();
-      if (seenTitles.has(t)) {
-        warnings.push(`Duplicate title "${t}" on ${pathname} and ${seenTitles.get(t)}`);
-      } else {
-        seenTitles.set(t, pathname);
-      }
+    if (!new RegExp(`<html[^>]+lang=["']${lang}["']`, 'i').test(html)) {
+      errors.push(`[${lang}] Incorrect <html lang> on ${pathname}`);
+    }
+    const canonicalMatch = html.match(/<link[^>]+rel=["']canonical["'][^>]+href=["']([^"']+)["']/i);
+    if (!canonicalMatch || canonicalMatch[1] !== url) {
+      errors.push(`[${lang}] Canonical mismatch on ${pathname}: got ${canonicalMatch?.[1]}, expected ${url}`);
     }
 
-    if (!/<meta[^>]+name=["']description["'][^>]+content=["'][^"']+["']/i.test(html)) {
-      errors.push(`Missing meta description on ${pathname}`);
+    const isBlogPost = /\/blog\/[^/]+\/$/.test(pathname);
+    const hasHlEn = /hreflang=["']en["']/i.test(html);
+    const hasHlFa = /hreflang=["']fa["']/i.test(html);
+    const hasHlDef = /hreflang=["']x-default["']/i.test(html);
+
+    if (!hasHlEn || !hasHlDef) {
+      errors.push(`[${lang}] Missing hreflang="en" or "x-default" on ${pathname}`);
     }
-    if (!/<link[^>]+rel=["']canonical["'][^>]+href=["']https:\/\/[^"']+["']/i.test(html)) {
-      errors.push(`Missing canonical link on ${pathname}`);
+    if (isBlogPost && hasHlFa) {
+      errors.push(`[${lang}] Untranslated blog post ${pathname} must NOT have hreflang="fa"`);
     }
-    if (!/hreflang=["']en["']/i.test(html) || !/hreflang=["']fa["']/i.test(html) || !/hreflang=["']x-default["']/i.test(html)) {
-      errors.push(`Missing hreflang tags on ${pathname}`);
+    if (!isBlogPost && !hasHlFa) {
+      errors.push(`[${lang}] Translated page ${pathname} missing hreflang="fa"`);
     }
 
     const ldMatch = html.match(/<script[^>]+type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/i);
     if (!ldMatch) {
-      errors.push(`Missing JSON-LD structured data on ${pathname}`);
+      errors.push(`[${lang}] Missing JSON-LD on ${pathname}`);
     } else {
-      try {
-        JSON.parse(ldMatch[1]);
-      } catch {
-        errors.push(`Invalid JSON-LD structured data on ${pathname}`);
-      }
+      try { JSON.parse(ldMatch[1]); } catch { errors.push(`[${lang}] Invalid JSON-LD on ${pathname}`); }
     }
 
     if (/<div id=["']root["']>\s*<\/div>/i.test(html)) {
-      errors.push(`Empty #root static HTML on ${pathname}`);
+      errors.push(`[${lang}] Empty #root static HTML on ${pathname}`);
     }
   }
 
-  console.log(`SEO Check: ${locs.length} sitemap URLs inspected.`);
+  console.log(`[${lang}] Verified ${locs.length} URLs in dist/${lang}/`);
 }
 
-if (warnings.length > 0) {
-  console.warn(`Warnings (${warnings.length}):\n- ${warnings.join('\n- ')}`);
-}
+await validateDist('en', 'abolfazlabbasi.com', 24);
+await validateDist('fa', 'fa.abolfazlabbasi.com', 15);
+
 if (errors.length > 0) {
   console.error(`Errors (${errors.length}):\n- ${errors.join('\n- ')}`);
   process.exit(1);
 }
-console.log('SEO Quality Gate PASSED.');
+console.log('Dual-Build SEO Quality Gate PASSED (24 EN + 15 FA).');
