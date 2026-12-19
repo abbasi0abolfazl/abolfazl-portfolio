@@ -9,6 +9,7 @@ import { LanguageProvider, useLang } from '@/lib/LanguageContext';
 
 const RadixToaster = lazy(() => import("@/components/ui/toaster").then(m => ({ default: m.Toaster })));
 const SonnerToaster = lazy(() => import("@/components/ui/sonner").then(m => ({ default: m.Toaster })));
+const LanguageSuggestionBanner = lazy(() => import("./components/portfolio/LanguageSuggestionBanner"));
 
 import ErrorBoundary from './components/ErrorBoundary';
 import Layout from './components/portfolio/Layout';
@@ -84,6 +85,9 @@ function App() {
             <Router>
               <AppRoutes />
             </Router>
+            <Suspense fallback={null}>
+              <LanguageSuggestionBanner />
+            </Suspense>
             <DynamicToaster />
           </QueryClientProvider>
         </LanguageProvider>

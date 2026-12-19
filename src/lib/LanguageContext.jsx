@@ -2,6 +2,77 @@ import React, { createContext, useContext, useState, useEffect, useCallback } fr
 import { translations } from './i18n';
 
 const STORAGE_KEY = 'portfolio_lang';
+const COOKIE_MAX_AGE_180D = 180 * 24 * 60 * 60; // 15552000s
+const DISMISS_COOKIE_KEY = 'portfolio_lang_banner_dismissed';
+const COOKIE_MAX_AGE_30D = 30 * 24 * 60 * 60; // 2592000s
+
+function getCookie(name) {
+  if (typeof document === 'undefined') return null;
+  try {
+    const match = document.cookie.match(new RegExp(`(?:^|; )${name}=([^;]*)`));
+    return match ? decodeURIComponent(match[1]) : null;
+  } catch {
+    return null;
+  }
+}
+
+function setSharedCookie(name, value, maxAgeSeconds) {
+  if (typeof document === 'undefined' || typeof window === 'undefined') return;
+  try {
+    const host = window.location.hostname;
+    const isProdDomain = host === 'abolfazlabbasi.com' || host.endsWith('.abolfazlabbasi.com');
+    const domainPart = isProdDomain ? '; Domain=.abolfazlabbasi.com' : '';
+    const securePart = window.location.protocol === 'https:' ? '; Secure' : '';
+    document.cookie = `${name}=${encodeURIComponent(value)}; Path=/; Max-Age=${maxAgeSeconds}; SameSite=Lax${domainPart}${securePart}`;
+  } catch {
+    // Ignore cookie write failures when cookies are disabled
+  }
+}
+
+export function isIranianBrowserHeuristic() {
+  if (typeof window === 'undefined') return false;
+  try {
+    const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+    if (tz.includes('Tehran')) return true;
+    const navLangs = navigator.languages || [navigator.language || ''];
+    if (navLangs.some((l) => l && l.toLowerCase().startsWith('fa'))) return true;
+  } catch {
+    // Ignore Intl/navigator errors
+  }
+  return false;
+}
+
+export function getSavedLanguagePreference() {
+  const cookieVal = getCookie(STORAGE_KEY);
+  if (cookieVal === 'fa' || cookieVal === 'en') return cookieVal;
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved === 'fa' || saved === 'en') return saved;
+  } catch {
+    // Ignore localStorage access failures
+  }
+  return null;
+}
+
+export function isBannerDismissed() {
+  if (getCookie(DISMISS_COOKIE_KEY) === '1') return true;
+  try {
+    const ts = Number(localStorage.getItem(DISMISS_COOKIE_KEY) || 0);
+    if (ts && Date.now() - ts < COOKIE_MAX_AGE_30D * 1000) return true;
+  } catch {
+    // Ignore localStorage access failures
+  }
+  return false;
+}
+
+export function dismissLanguageBanner() {
+  setSharedCookie(DISMISS_COOKIE_KEY, '1', COOKIE_MAX_AGE_30D);
+  try {
+    localStorage.setItem(DISMISS_COOKIE_KEY, String(Date.now()));
+  } catch {
+    // Ignore localStorage access failures
+  }
+}
 
 function getInitialLanguage() {
   if (typeof window === 'undefined') {
@@ -16,31 +87,10 @@ function getInitialLanguage() {
     return 'en';
   }
 
-  // 1. Manual user choice always wins
-  try {
-    const saved = localStorage.getItem(STORAGE_KEY);
-    if (saved === 'fa' || saved === 'en') {
-      return saved;
-    }
-  } catch {
-    // Ignore localStorage access failures
-  }
+  const saved = getSavedLanguagePreference();
+  if (saved) return saved;
 
-  // 2. Fast synchronous browser heuristics
-  try {
-    const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
-    if (tz.includes('Tehran')) {
-      return 'fa';
-    }
-    const navLangs = navigator.languages || [navigator.language || ''];
-    if (navLangs.some((l) => l && l.toLowerCase().startsWith('fa'))) {
-      return 'fa';
-    }
-  } catch {
-    // Ignore Intl/navigator errors
-  }
-
-  return 'en';
+  return isIranianBrowserHeuristic() ? 'fa' : 'en';
 }
 
 const LanguageContext = createContext({
@@ -64,73 +114,11 @@ export function LanguageProvider({ children }) {
     }
   }, [lang, dir]);
 
-  // Asynchronous Geo-lookup if user hasn't explicitly set a preference
-  useEffect(() => {
-    if (typeof window === 'undefined') return;
-
-    let savedPref = null;
-    try {
-      savedPref = localStorage.getItem(STORAGE_KEY);
-    } catch {}
-
-    // If user explicitly chose a language, do not run geo-detection
-    if (savedPref === 'fa' || savedPref === 'en') return;
-
-    let isMounted = true;
-    const controller = new AbortController();
-    const timeoutId = setTimeout(() => controller.abort(), 2000);
-
-    const checkGeo = async () => {
-      const candidates = [
-        '/api/geo',
-        `${import.meta.env.VITE_API_URL || 'https://api.abolfazlabbasi.com'}/geo`,
-        'https://api.country.is/',
-        'https://ipwho.is/',
-      ];
-
-      for (const endpoint of candidates) {
-        try {
-          const res = await fetch(endpoint, {
-            signal: controller.signal,
-            headers: { Accept: 'application/json' },
-          });
-          if (!res.ok) continue;
-          const data = await res.json();
-          // ipwho.is returns country_code, others return country
-          const country = (data.country || data.country_code || '').toUpperCase();
-          if (country === 'IR' && isMounted) {
-            const host = window.location.hostname;
-            if (host === 'abolfazlabbasi.com' || host === 'www.abolfazlabbasi.com') {
-              const path = `${window.location.pathname}${window.location.search}${window.location.hash}`;
-              window.location.replace(`https://fa.abolfazlabbasi.com${path}`);
-              return;
-            }
-            setLangState('fa');
-            break;
-          } else if (country && country !== 'IR' && isMounted) {
-            // Explicit non-IR country: default to English as required
-            setLangState('en');
-            break;
-          }
-        } catch {
-          // Continue to next candidate or timeout
-        }
-      }
-    };
-
-    checkGeo().finally(() => clearTimeout(timeoutId));
-
-    return () => {
-      isMounted = false;
-      controller.abort();
-      clearTimeout(timeoutId);
-    };
-  }, []);
-
   const setLang = useCallback((newLang) => {
     setLangState((prev) => {
       const resolved = typeof newLang === 'function' ? newLang(prev) : newLang;
       const validLang = resolved === 'fa' ? 'fa' : 'en';
+      setSharedCookie(STORAGE_KEY, validLang, COOKIE_MAX_AGE_180D);
       try {
         localStorage.setItem(STORAGE_KEY, validLang);
       } catch {}
