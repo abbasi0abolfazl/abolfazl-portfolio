@@ -160,39 +160,40 @@ function injectSeoAndBody(template, metadata, bodyHtml, hasFaTranslation = true)
 
 // Semantic fallback HTML builders for search engines and crawlers
 function buildHomeBody(allProjects, allPosts) {
+  const isFa = siteLang === 'fa';
   return `
     <header style="padding: 2rem 1rem; max-width: 1200px; margin: auto;">
-      <h1>Abolfazl Abbasi | AI Systems Engineer &amp; Quant Developer</h1>
-      <p>Building production LLM, RAG, market-data research infrastructure, and algorithmic trading systems.</p>
+      <h1>${isFa ? 'ابوالفضل عباسی | مهندس سیستم‌های هوش مصنوعی و توسعه‌دهنده کوانت' : 'Abolfazl Abbasi | AI Systems Engineer &amp; Quant Developer'}</h1>
+      <p>${isFa ? 'طراحی و پیاده‌سازی سیستم‌های هوش مصنوعی، LLM، RAG، زیرساخت داده‌های مالی و معاملات الگوریتمی.' : 'Building production LLM, RAG, market-data research infrastructure, and algorithmic trading systems.'}</p>
       <nav>
-        <a href="/#about">About</a> | <a href="/#projects">Projects</a> | <a href="/blog">Blog</a> | <a href="/links">Links</a> | <a href="/contact">Contact</a>
+        <a href="/#about">${isFa ? 'درباره من' : 'About'}</a> | <a href="/#projects">${isFa ? 'پروژه‌ها' : 'Projects'}</a> | <a href="/blog/">${isFa ? 'وبلاگ' : 'Blog'}</a> | <a href="/links/">${isFa ? 'لینک‌ها' : 'Links'}</a> | <a href="/contact/">${isFa ? 'تماس' : 'Contact'}</a>
       </nav>
     </header>
     <main style="max-width: 1200px; margin: auto; padding: 1rem;">
       <section id="featured-projects">
-        <h2>Featured Engineering Projects</h2>
+        <h2>${isFa ? 'پروژه‌های مهندسی منتخب' : 'Featured Engineering Projects'}</h2>
         <ul>
           ${allProjects.map((p) => `
             <li>
-              <h3><a href="/projects/${p.id}">${escapeHtml(p.title)}</a></h3>
-              <p>${escapeHtml(p.description)}</p>
+              <h3><a href="/projects/${p.id}/">${escapeHtml(isFa && p.titleFa ? p.titleFa : p.title)}</a></h3>
+              <p>${escapeHtml(isFa && p.descriptionFa ? p.descriptionFa : p.description)}</p>
               <small>Tech: ${escapeHtml(p.tags?.join(', ') || '')}</small>
             </li>
           `).join('')}
         </ul>
       </section>
-      <section id="recent-articles">
+      ${isFa ? '' : `<section id="recent-articles">
         <h2>Recent Technical Notes &amp; Articles</h2>
         <ul>
           ${allPosts.slice(0, 6).map((post) => `
             <li>
-              <h3><a href="/blog/${post.slug}">${escapeHtml(post.title)}</a></h3>
+              <h3><a href="/blog/${post.slug}/">${escapeHtml(post.title)}</a></h3>
               <time datetime="${post.date}">${post.date}</time>
               <p>${escapeHtml(post.excerpt)}</p>
             </li>
           `).join('')}
         </ul>
-      </section>
+      </section>`}
     </main>
   `;
 }

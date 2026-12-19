@@ -1,9 +1,13 @@
-import { readFile } from 'node:fs/promises';
+import { readFile, readdir } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const rootDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const { projects } = await import(pathToFileURL(path.join(rootDir, 'src', 'data', 'projectsData.js')).href);
+const postFiles = (await readdir(path.join(rootDir, 'src', 'content', 'blog', 'posts'))).filter((f) => f.endsWith('.md'));
+const expectedFaCount = 5 + projects.length;
+const expectedEnCount = expectedFaCount + postFiles.length;
 const errors = [];
 
 async function validateDist(lang, expectedDomain, expectedCount) {
@@ -85,11 +89,11 @@ async function validateDist(lang, expectedDomain, expectedCount) {
   console.log(`[${lang}] Verified ${locs.length} URLs in dist/${lang}/`);
 }
 
-await validateDist('en', 'abolfazlabbasi.com', 24);
-await validateDist('fa', 'fa.abolfazlabbasi.com', 15);
+await validateDist('en', 'abolfazlabbasi.com', expectedEnCount);
+await validateDist('fa', 'fa.abolfazlabbasi.com', expectedFaCount);
 
 if (errors.length > 0) {
   console.error(`Errors (${errors.length}):\n- ${errors.join('\n- ')}`);
   process.exit(1);
 }
-console.log('Dual-Build SEO Quality Gate PASSED (24 EN + 15 FA).');
+console.log(`Dual-Build SEO Quality Gate PASSED (${expectedEnCount} EN + ${expectedFaCount} FA).`);
