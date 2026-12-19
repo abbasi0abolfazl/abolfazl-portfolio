@@ -24,6 +24,50 @@ const escapeHtml = (value = '') => String(value)
   .replace(/>/g, '&gt;')
   .replace(/"/g, '&quot;');
 
+function markdownToSemanticHtml(md = '') {
+  const lines = String(md).split('\n');
+  const out = [];
+  let inCode = false;
+  let inList = false;
+
+  for (const line of lines) {
+    if (line.trim().startsWith('```')) {
+      if (inList) { out.push('</ul>'); inList = false; }
+      out.push(inCode ? '</code></pre>' : '<pre><code>');
+      inCode = !inCode;
+      continue;
+    }
+    if (inCode) {
+      out.push(escapeHtml(line));
+      continue;
+    }
+    const trimmed = line.trim();
+    if (!trimmed) {
+      if (inList) { out.push('</ul>'); inList = false; }
+      continue;
+    }
+    if (trimmed.startsWith('### ')) {
+      if (inList) { out.push('</ul>'); inList = false; }
+      out.push(`<h3>${escapeHtml(trimmed.slice(4))}</h3>`);
+    } else if (trimmed.startsWith('## ')) {
+      if (inList) { out.push('</ul>'); inList = false; }
+      out.push(`<h2>${escapeHtml(trimmed.slice(3))}</h2>`);
+    } else if (trimmed.startsWith('# ')) {
+      if (inList) { out.push('</ul>'); inList = false; }
+      out.push(`<h2>${escapeHtml(trimmed.slice(2))}</h2>`);
+    } else if (trimmed.startsWith('- ') || trimmed.startsWith('* ')) {
+      if (!inList) { out.push('<ul>'); inList = true; }
+      out.push(`<li>${escapeHtml(trimmed.slice(2))}</li>`);
+    } else {
+      if (inList) { out.push('</ul>'); inList = false; }
+      out.push(`<p>${escapeHtml(trimmed)}</p>`);
+    }
+  }
+  if (inList) out.push('</ul>');
+  if (inCode) out.push('</code></pre>');
+  return out.join('\n');
+}
+
 function parseFrontmatter(markdown, fallbackSlug) {
   const match = markdown.match(/^---\s*\n([\s\S]*?)\n---\s*\n?/);
   const rawBody = markdown.replace(/^---\s*\n[\s\S]*?\n---\s*\n?/, '').trim();
@@ -175,8 +219,8 @@ function buildPostDetailBody(post) {
       <div class="article-content">
         <p><strong>${escapeHtml(post.excerpt)}</strong></p>
         <hr />
-        <div style="white-space: pre-wrap; font-family: inherit;">
-          ${escapeHtml(post.body)}
+        <div class="article-content-body">
+          ${markdownToSemanticHtml(post.body)}
         </div>
       </div>
     </article>
