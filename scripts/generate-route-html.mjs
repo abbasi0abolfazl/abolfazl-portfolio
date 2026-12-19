@@ -4,7 +4,9 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const scriptDirectory = path.dirname(fileURLToPath(import.meta.url));
 const projectDirectory = path.resolve(scriptDirectory, '..');
-const outputDirectory = path.join(projectDirectory, 'dist');
+const siteLang = process.env.SITE_LANG === 'fa' ? 'fa' : 'en';
+const outputDirectory = path.resolve(projectDirectory, process.env.OUT_DIR || 'dist');
+const baseDomain = siteLang === 'fa' ? 'https://fa.abolfazlabbasi.com' : 'https://abolfazlabbasi.com';
 const postsDirectory = path.join(projectDirectory, 'src', 'content', 'blog', 'posts');
 
 const { projects } = await import(pathToFileURL(path.join(projectDirectory, 'src', 'data', 'projectsData.js')).href);
@@ -103,16 +105,22 @@ async function getPosts() {
   }));
 }
 
-function renderSeo(metadata) {
+function renderSeo(metadata, hasFaTranslation = true) {
   const schema = JSON.stringify(metadata.schema || {}).replace(/</g, '\\u003c');
   const enUrl = metadata.canonical || 'https://abolfazlabbasi.com/';
   const faUrl = enUrl.replace('https://abolfazlabbasi.com', 'https://fa.abolfazlabbasi.com');
+  const canonicalUrl = siteLang === 'fa' && hasFaTranslation ? faUrl : enUrl;
+  const hreflangTags = hasFaTranslation
+    ? `    <link data-seo="hreflang-en" rel="alternate" hreflang="en" href="${escapeHtml(enUrl)}" />
+    <link data-seo="hreflang-fa" rel="alternate" hreflang="fa" href="${escapeHtml(faUrl)}" />
+    <link data-seo="hreflang-default" rel="alternate" hreflang="x-default" href="${escapeHtml(enUrl)}" />`
+    : `    <link data-seo="hreflang-en" rel="alternate" hreflang="en" href="${escapeHtml(enUrl)}" />
+    <link data-seo="hreflang-default" rel="alternate" hreflang="x-default" href="${escapeHtml(enUrl)}" />`;
+
   return `    <title data-seo="title">${escapeHtml(metadata.title)}</title>
     <meta data-seo="description" name="description" content="${escapeHtml(metadata.description)}" />
-    <link data-seo="canonical" rel="canonical" href="${escapeHtml(enUrl)}" />
-    <link data-seo="hreflang-en" rel="alternate" hreflang="en" href="${escapeHtml(enUrl)}" />
-    <link data-seo="hreflang-fa" rel="alternate" hreflang="fa" href="${escapeHtml(faUrl)}" />
-    <link data-seo="hreflang-default" rel="alternate" hreflang="x-default" href="${escapeHtml(enUrl)}" />
+    <link data-seo="canonical" rel="canonical" href="${escapeHtml(canonicalUrl)}" />
+${hreflangTags}
 
     <!-- Open Graph -->
     <meta data-seo="og:title" property="og:title" content="${escapeHtml(metadata.title)}" />
@@ -130,9 +138,11 @@ function renderSeo(metadata) {
     <script data-seo="structured-data" type="application/ld+json">${schema}</script>`;
 }
 
-function injectSeoAndBody(template, metadata, bodyHtml) {
+function injectSeoAndBody(template, metadata, bodyHtml, hasFaTranslation = true) {
   const seoPattern = /<!-- seo:meta:start -->[\s\S]*?<!-- seo:meta:end -->/;
-  let output = template.replace(seoPattern, `<!-- seo:meta:start -->\n${renderSeo(metadata)}\n    <!-- seo:meta:end -->`);
+  let output = template
+    .replace(/<html lang="en" class="dark" data-theme="dark">/, `<html lang="${siteLang}" dir="${siteLang === 'fa' ? 'rtl' : 'ltr'}" class="dark" data-theme="dark">`)
+    .replace(seoPattern, `<!-- seo:meta:start -->\n${renderSeo(metadata, hasFaTranslation)}\n    <!-- seo:meta:end -->`);
   
   if (bodyHtml) {
     // Replace <div id="root"></div> with crawler-friendly pre-rendered semantic HTML
@@ -297,16 +307,16 @@ function buildLinksBody() {
   `;
 }
 
-async function writeRoute(template, pathname, metadata, bodyHtml) {
+async function writeRoute(template, pathname, metadata, bodyHtml, hasFaTranslation = true) {
   const relativeDirectory = pathname === '/' ? '' : pathname.replace(/^\//, '');
   const destination = path.join(outputDirectory, relativeDirectory, 'index.html');
   await mkdir(path.dirname(destination), { recursive: true });
-  await writeFile(destination, injectSeoAndBody(template, metadata, bodyHtml));
+  await writeFile(destination, injectSeoAndBody(template, metadata, bodyHtml, hasFaTranslation));
 }
 
-// Generate comprehensive sitemap.xml
+// Generate comprehensive sitemap.xml & robots.txt
 async function generateSitemap(allPosts, allProjects) {
-  const baseUrl = 'https://abolfazlabbasi.com';
+  const baseUrl = baseDomain;
   const today = new Date().toISOString().split('T')[0];
 
   const urls = [
@@ -317,13 +327,15 @@ async function generateSitemap(allPosts, allProjects) {
     { loc: `${baseUrl}/demos/`, priority: '0.7', changefreq: 'monthly', lastmod: today },
   ];
 
-  for (const post of allPosts) {
-    urls.push({
-      loc: `${baseUrl}/blog/${post.slug}/`,
-      priority: '0.8',
-      changefreq: 'monthly',
-      lastmod: post.date || today,
-    });
+  if (siteLang === 'en') {
+    for (const post of allPosts) {
+      urls.push({
+        loc: `${baseUrl}/blog/${post.slug}/`,
+        priority: '0.8',
+        changefreq: 'monthly',
+        lastmod: post.date || today,
+      });
+    }
   }
 
   for (const project of allProjects) {
@@ -347,8 +359,11 @@ ${urls.map((u) => `  <url>
 `;
 
   await writeFile(path.join(outputDirectory, 'sitemap.xml'), xml, 'utf8');
-  await writeFile(path.join(projectDirectory, 'public', 'sitemap.xml'), xml, 'utf8');
-  console.log(`Generated sitemap.xml with ${urls.length} URLs.`);
+  await writeFile(path.join(outputDirectory, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${baseUrl}/sitemap.xml\n`, 'utf8');
+  if (siteLang === 'en') {
+    await writeFile(path.join(projectDirectory, 'public', 'sitemap.xml'), xml, 'utf8');
+  }
+  console.log(`[${siteLang}] Generated sitemap.xml with ${urls.length} URLs.`);
 }
 
 const template = await readFile(path.join(outputDirectory, 'index.html'), 'utf8');
@@ -366,8 +381,8 @@ await writeRoute(template, '/demos', demosSeo(), `
   </header>
 `);
 
-await Promise.all(projects.map((project) => writeRoute(template, `/projects/${project.id}`, projectSeo(project), buildProjectDetailBody(project))));
-await Promise.all(posts.map((post) => writeRoute(template, `/blog/${post.slug}`, postSeo(post), buildPostDetailBody(post))));
+await Promise.all(projects.map((project) => writeRoute(template, `/projects/${project.id}`, projectSeo(project), buildProjectDetailBody(project), true)));
+await Promise.all(posts.map((post) => writeRoute(template, `/blog/${post.slug}`, postSeo(post), buildPostDetailBody(post), false)));
 
 await generateSitemap(posts, projects);
 
