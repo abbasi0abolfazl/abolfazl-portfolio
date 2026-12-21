@@ -4,7 +4,9 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const scriptDirectory = path.dirname(fileURLToPath(import.meta.url));
 const projectDirectory = path.resolve(scriptDirectory, '..');
-const outputDirectory = path.join(projectDirectory, 'dist');
+const siteLang = process.env.SITE_LANG === 'fa' ? 'fa' : 'en';
+const outputDirectory = path.resolve(projectDirectory, process.env.OUT_DIR || 'dist');
+const baseDomain = siteLang === 'fa' ? 'https://fa.abolfazlabbasi.com' : 'https://abolfazlabbasi.com';
 const postsDirectory = path.join(projectDirectory, 'src', 'content', 'blog', 'posts');
 
 const { projects } = await import(pathToFileURL(path.join(projectDirectory, 'src', 'data', 'projectsData.js')).href);
@@ -23,6 +25,50 @@ const escapeHtml = (value = '') => String(value)
   .replace(/</g, '&lt;')
   .replace(/>/g, '&gt;')
   .replace(/"/g, '&quot;');
+
+function markdownToSemanticHtml(md = '') {
+  const lines = String(md).split('\n');
+  const out = [];
+  let inCode = false;
+  let inList = false;
+
+  for (const line of lines) {
+    if (line.trim().startsWith('```')) {
+      if (inList) { out.push('</ul>'); inList = false; }
+      out.push(inCode ? '</code></pre>' : '<pre><code>');
+      inCode = !inCode;
+      continue;
+    }
+    if (inCode) {
+      out.push(escapeHtml(line));
+      continue;
+    }
+    const trimmed = line.trim();
+    if (!trimmed) {
+      if (inList) { out.push('</ul>'); inList = false; }
+      continue;
+    }
+    if (trimmed.startsWith('### ')) {
+      if (inList) { out.push('</ul>'); inList = false; }
+      out.push(`<h3>${escapeHtml(trimmed.slice(4))}</h3>`);
+    } else if (trimmed.startsWith('## ')) {
+      if (inList) { out.push('</ul>'); inList = false; }
+      out.push(`<h2>${escapeHtml(trimmed.slice(3))}</h2>`);
+    } else if (trimmed.startsWith('# ')) {
+      if (inList) { out.push('</ul>'); inList = false; }
+      out.push(`<h2>${escapeHtml(trimmed.slice(2))}</h2>`);
+    } else if (trimmed.startsWith('- ') || trimmed.startsWith('* ')) {
+      if (!inList) { out.push('<ul>'); inList = true; }
+      out.push(`<li>${escapeHtml(trimmed.slice(2))}</li>`);
+    } else {
+      if (inList) { out.push('</ul>'); inList = false; }
+      out.push(`<p>${escapeHtml(trimmed)}</p>`);
+    }
+  }
+  if (inList) out.push('</ul>');
+  if (inCode) out.push('</code></pre>');
+  return out.join('\n');
+}
 
 function parseFrontmatter(markdown, fallbackSlug) {
   const match = markdown.match(/^---\s*\n([\s\S]*?)\n---\s*\n?/);
@@ -59,11 +105,26 @@ async function getPosts() {
   }));
 }
 
-function renderSeo(metadata) {
+function ensureTrailingSlash(url) {
+  return url.endsWith('/') ? url : `${url}/`;
+}
+
+function renderSeo(metadata, hasFaTranslation = true) {
   const schema = JSON.stringify(metadata.schema || {}).replace(/</g, '\\u003c');
+  const enUrl = ensureTrailingSlash(metadata.canonical || 'https://abolfazlabbasi.com/');
+  const faUrl = ensureTrailingSlash(enUrl.replace('https://abolfazlabbasi.com', 'https://fa.abolfazlabbasi.com'));
+  const canonicalUrl = siteLang === 'fa' && hasFaTranslation ? faUrl : enUrl;
+  const hreflangTags = hasFaTranslation
+    ? `    <link data-seo="hreflang-en" rel="alternate" hreflang="en" href="${escapeHtml(enUrl)}" />
+    <link data-seo="hreflang-fa" rel="alternate" hreflang="fa" href="${escapeHtml(faUrl)}" />
+    <link data-seo="hreflang-default" rel="alternate" hreflang="x-default" href="${escapeHtml(enUrl)}" />`
+    : `    <link data-seo="hreflang-en" rel="alternate" hreflang="en" href="${escapeHtml(enUrl)}" />
+    <link data-seo="hreflang-default" rel="alternate" hreflang="x-default" href="${escapeHtml(enUrl)}" />`;
+
   return `    <title data-seo="title">${escapeHtml(metadata.title)}</title>
     <meta data-seo="description" name="description" content="${escapeHtml(metadata.description)}" />
-    <link data-seo="canonical" rel="canonical" href="${escapeHtml(metadata.canonical)}" />
+    <link data-seo="canonical" rel="canonical" href="${escapeHtml(canonicalUrl)}" />
+${hreflangTags}
 
     <!-- Open Graph -->
     <meta data-seo="og:title" property="og:title" content="${escapeHtml(metadata.title)}" />
@@ -81,9 +142,11 @@ function renderSeo(metadata) {
     <script data-seo="structured-data" type="application/ld+json">${schema}</script>`;
 }
 
-function injectSeoAndBody(template, metadata, bodyHtml) {
+function injectSeoAndBody(template, metadata, bodyHtml, hasFaTranslation = true) {
   const seoPattern = /<!-- seo:meta:start -->[\s\S]*?<!-- seo:meta:end -->/;
-  let output = template.replace(seoPattern, `<!-- seo:meta:start -->\n${renderSeo(metadata)}\n    <!-- seo:meta:end -->`);
+  let output = template
+    .replace(/<html lang="en" class="dark" data-theme="dark">/, `<html lang="${siteLang}" dir="${siteLang === 'fa' ? 'rtl' : 'ltr'}" class="dark" data-theme="dark">`)
+    .replace(seoPattern, `<!-- seo:meta:start -->\n${renderSeo(metadata, hasFaTranslation)}\n    <!-- seo:meta:end -->`);
   
   if (bodyHtml) {
     // Replace <div id="root"></div> with crawler-friendly pre-rendered semantic HTML
@@ -97,39 +160,40 @@ function injectSeoAndBody(template, metadata, bodyHtml) {
 
 // Semantic fallback HTML builders for search engines and crawlers
 function buildHomeBody(allProjects, allPosts) {
+  const isFa = siteLang === 'fa';
   return `
     <header style="padding: 2rem 1rem; max-width: 1200px; margin: auto;">
-      <h1>Abolfazl Abbasi | AI Systems Engineer &amp; Quant Developer</h1>
-      <p>Building production LLM, RAG, market-data research infrastructure, and algorithmic trading systems.</p>
+      <h1>${isFa ? 'ابوالفضل عباسی | مهندس سیستم‌های هوش مصنوعی و توسعه‌دهنده کوانت' : 'Abolfazl Abbasi | AI Systems Engineer &amp; Quant Developer'}</h1>
+      <p>${isFa ? 'طراحی و پیاده‌سازی سیستم‌های هوش مصنوعی، LLM، RAG، زیرساخت داده‌های مالی و معاملات الگوریتمی.' : 'Building production LLM, RAG, market-data research infrastructure, and algorithmic trading systems.'}</p>
       <nav>
-        <a href="/#about">About</a> | <a href="/#projects">Projects</a> | <a href="/blog">Blog</a> | <a href="/links">Links</a> | <a href="/contact">Contact</a>
+        <a href="/#about">${isFa ? 'درباره من' : 'About'}</a> | <a href="/#projects">${isFa ? 'پروژه‌ها' : 'Projects'}</a> | <a href="/blog/">${isFa ? 'وبلاگ' : 'Blog'}</a> | <a href="/links/">${isFa ? 'لینک‌ها' : 'Links'}</a> | <a href="/contact/">${isFa ? 'تماس' : 'Contact'}</a>
       </nav>
     </header>
     <main style="max-width: 1200px; margin: auto; padding: 1rem;">
       <section id="featured-projects">
-        <h2>Featured Engineering Projects</h2>
+        <h2>${isFa ? 'پروژه‌های مهندسی منتخب' : 'Featured Engineering Projects'}</h2>
         <ul>
           ${allProjects.map((p) => `
             <li>
-              <h3><a href="/projects/${p.id}">${escapeHtml(p.title)}</a></h3>
-              <p>${escapeHtml(p.description)}</p>
+              <h3><a href="/projects/${p.id}/">${escapeHtml(isFa && p.titleFa ? p.titleFa : p.title)}</a></h3>
+              <p>${escapeHtml(isFa && p.descriptionFa ? p.descriptionFa : p.description)}</p>
               <small>Tech: ${escapeHtml(p.tags?.join(', ') || '')}</small>
             </li>
           `).join('')}
         </ul>
       </section>
-      <section id="recent-articles">
+      ${isFa ? '' : `<section id="recent-articles">
         <h2>Recent Technical Notes &amp; Articles</h2>
         <ul>
           ${allPosts.slice(0, 6).map((post) => `
             <li>
-              <h3><a href="/blog/${post.slug}">${escapeHtml(post.title)}</a></h3>
+              <h3><a href="/blog/${post.slug}/">${escapeHtml(post.title)}</a></h3>
               <time datetime="${post.date}">${post.date}</time>
               <p>${escapeHtml(post.excerpt)}</p>
             </li>
           `).join('')}
         </ul>
-      </section>
+      </section>`}
     </main>
   `;
 }
@@ -170,8 +234,8 @@ function buildPostDetailBody(post) {
       <div class="article-content">
         <p><strong>${escapeHtml(post.excerpt)}</strong></p>
         <hr />
-        <div style="white-space: pre-wrap; font-family: inherit;">
-          ${escapeHtml(post.body.slice(0, 3000))}...
+        <div class="article-content-body">
+          ${markdownToSemanticHtml(post.body)}
         </div>
       </div>
     </article>
@@ -248,16 +312,16 @@ function buildLinksBody() {
   `;
 }
 
-async function writeRoute(template, pathname, metadata, bodyHtml) {
+async function writeRoute(template, pathname, metadata, bodyHtml, hasFaTranslation = true) {
   const relativeDirectory = pathname === '/' ? '' : pathname.replace(/^\//, '');
   const destination = path.join(outputDirectory, relativeDirectory, 'index.html');
   await mkdir(path.dirname(destination), { recursive: true });
-  await writeFile(destination, injectSeoAndBody(template, metadata, bodyHtml));
+  await writeFile(destination, injectSeoAndBody(template, metadata, bodyHtml, hasFaTranslation));
 }
 
-// Generate comprehensive sitemap.xml
+// Generate comprehensive sitemap.xml & robots.txt
 async function generateSitemap(allPosts, allProjects) {
-  const baseUrl = 'https://abolfazlabbasi.com';
+  const baseUrl = baseDomain;
   const today = new Date().toISOString().split('T')[0];
 
   const urls = [
@@ -268,13 +332,15 @@ async function generateSitemap(allPosts, allProjects) {
     { loc: `${baseUrl}/demos/`, priority: '0.7', changefreq: 'monthly', lastmod: today },
   ];
 
-  for (const post of allPosts) {
-    urls.push({
-      loc: `${baseUrl}/blog/${post.slug}/`,
-      priority: '0.8',
-      changefreq: 'monthly',
-      lastmod: post.date || today,
-    });
+  if (siteLang === 'en') {
+    for (const post of allPosts) {
+      urls.push({
+        loc: `${baseUrl}/blog/${post.slug}/`,
+        priority: '0.8',
+        changefreq: 'monthly',
+        lastmod: post.date || today,
+      });
+    }
   }
 
   for (const project of allProjects) {
@@ -298,8 +364,11 @@ ${urls.map((u) => `  <url>
 `;
 
   await writeFile(path.join(outputDirectory, 'sitemap.xml'), xml, 'utf8');
-  await writeFile(path.join(projectDirectory, 'public', 'sitemap.xml'), xml, 'utf8');
-  console.log(`Generated sitemap.xml with ${urls.length} URLs.`);
+  await writeFile(path.join(outputDirectory, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${baseUrl}/sitemap.xml\n`, 'utf8');
+  if (siteLang === 'en') {
+    await writeFile(path.join(projectDirectory, 'public', 'sitemap.xml'), xml, 'utf8');
+  }
+  console.log(`[${siteLang}] Generated sitemap.xml with ${urls.length} URLs.`);
 }
 
 const template = await readFile(path.join(outputDirectory, 'index.html'), 'utf8');
@@ -309,10 +378,16 @@ await writeRoute(template, '/', homeSeo(), buildHomeBody(projects, posts));
 await writeRoute(template, '/contact', contactSeo(), buildContactBody());
 await writeRoute(template, '/links', linksSeo(), buildLinksBody());
 await writeRoute(template, '/blog', blogIndexSeo(), buildBlogIndexBody(posts));
-await writeRoute(template, '/demos', demosSeo(), '');
+await writeRoute(template, '/demos', demosSeo(), `
+  <header style="padding: 2rem 1rem; max-width: 1000px; margin: auto;">
+    <h1>Interactive AI Demos | Abolfazl Abbasi</h1>
+    <p>Live interactive demonstrations of AI systems, LLM pipelines, and quantitative engineering tools.</p>
+    <nav><a href="/">Home</a> | <a href="/blog">Blog</a> | <a href="/links">Links</a> | <a href="/contact">Contact</a></nav>
+  </header>
+`);
 
-await Promise.all(projects.map((project) => writeRoute(template, `/projects/${project.id}`, projectSeo(project), buildProjectDetailBody(project))));
-await Promise.all(posts.map((post) => writeRoute(template, `/blog/${post.slug}`, postSeo(post), buildPostDetailBody(post))));
+await Promise.all(projects.map((project) => writeRoute(template, `/projects/${project.id}`, projectSeo(project), buildProjectDetailBody(project), true)));
+await Promise.all(posts.map((post) => writeRoute(template, `/blog/${post.slug}`, postSeo(post), buildPostDetailBody(post), false)));
 
 await generateSitemap(posts, projects);
 
