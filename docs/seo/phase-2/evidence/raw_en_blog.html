@@ -1,0 +1,103 @@
+
+
+<!doctype html>
+<html lang="en" dir="ltr" class="dark" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preload" href="/fonts/Vazirmatn-Variable.woff2" as="font" type="font/woff2" crossorigin />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#60a5fa" />
+    <link rel="manifest" href="/manifest.json" />
+    <!-- seo:meta:start -->
+    <title data-seo="title">YOLOv8 for Candlestick Patterns: A FintechPlus Case Study | Abolfazl Abbasi</title>
+    <meta data-seo="description" name="description" content="A transparent note on an internal FintechPlus result and how it differs from my public pretrained-model experiment." />
+    <link data-seo="canonical" rel="canonical" href="https://abolfazlabbasi.com/blog/yolov8-candlestick-chart-patterns/" />
+    <link data-seo="hreflang-en" rel="alternate" hreflang="en" href="https://abolfazlabbasi.com/blog/yolov8-candlestick-chart-patterns/" />
+    <link data-seo="hreflang-default" rel="alternate" hreflang="x-default" href="https://abolfazlabbasi.com/blog/yolov8-candlestick-chart-patterns/" />
+
+    <!-- Open Graph -->
+    <meta data-seo="og:title" property="og:title" content="YOLOv8 for Candlestick Patterns: A FintechPlus Case Study | Abolfazl Abbasi" />
+    <meta data-seo="og:description" property="og:description" content="A transparent note on an internal FintechPlus result and how it differs from my public pretrained-model experiment." />
+    <meta data-seo="og:type" property="og:type" content="article" />
+    <meta data-seo="og:site_name" property="og:site_name" content="Abolfazl Abbasi" />
+    <meta data-seo="og:url" property="og:url" content="https://abolfazlabbasi.com/blog/yolov8-candlestick-chart-patterns" />
+    <meta data-seo="og:image" property="og:image" content="https://abolfazlabbasi.com/og-image.png" />
+
+    <!-- Twitter -->
+    <meta data-seo="twitter:card" name="twitter:card" content="summary_large_image" />
+    <meta data-seo="twitter:title" name="twitter:title" content="YOLOv8 for Candlestick Patterns: A FintechPlus Case Study | Abolfazl Abbasi" />
+    <meta data-seo="twitter:description" name="twitter:description" content="A transparent note on an internal FintechPlus result and how it differs from my public pretrained-model experiment." />
+    <meta data-seo="twitter:image" name="twitter:image" content="https://abolfazlabbasi.com/og-image.png" />
+    <script data-seo="structured-data" type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"YOLOv8 for Candlestick Patterns: A FintechPlus Case Study","description":"A transparent note on an internal FintechPlus result and how it differs from my public pretrained-model experiment.","datePublished":"2026-07-09","dateModified":"2026-07-09","mainEntityOfPage":"https://abolfazlabbasi.com/blog/yolov8-candlestick-chart-patterns","author":{"@context":"https://schema.org","@type":"Person","name":"Abolfazl Abbasi","url":"https://abolfazlabbasi.com/","image":"https://abolfazlabbasi.com/og-image.png","jobTitle":"AI Systems Engineer and Quant Developer","email":"contact@abolfazlabbasi.com","sameAs":["https://github.com/abbasi0abolfazl","https://www.linkedin.com/in/abbasi-abolfazl/"],"knowsAbout":["Large Language Models","Retrieval-Augmented Generation","Natural Language Processing","Computer Vision","Quantitative Development"]},"publisher":{"@context":"https://schema.org","@type":"Person","name":"Abolfazl Abbasi","url":"https://abolfazlabbasi.com/","image":"https://abolfazlabbasi.com/og-image.png","jobTitle":"AI Systems Engineer and Quant Developer","email":"contact@abolfazlabbasi.com","sameAs":["https://github.com/abbasi0abolfazl","https://www.linkedin.com/in/abbasi-abolfazl/"],"knowsAbout":["Large Language Models","Retrieval-Augmented Generation","Natural Language Processing","Computer Vision","Quantitative Development"]},"keywords":"Computer Vision, YOLOv8, Trading, Python, Case Study"}</script>
+    <!-- seo:meta:end -->
+    <script>
+      (function() {
+        try {
+          var stored = localStorage.getItem('theme');
+          var theme = stored || 'dark';
+          if (theme === 'dark') {
+            document.documentElement.classList.add('dark');
+            document.documentElement.classList.remove('light');
+            document.documentElement.setAttribute('data-theme', 'dark');
+            document.documentElement.style.colorScheme = 'dark';
+          } else {
+            document.documentElement.classList.remove('dark');
+            document.documentElement.classList.add('light');
+            document.documentElement.setAttribute('data-theme', 'light');
+            document.documentElement.style.colorScheme = 'light';
+          }
+
+          var storedLang = localStorage.getItem('portfolio_lang');
+          var isIranTimezone = false;
+          try {
+            var tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+            isIranTimezone = tz.indexOf('Tehran') !== -1;
+          } catch (e) {}
+          var isPersianNav = (navigator.languages && navigator.languages.some(function(l) { return l.indexOf('fa') === 0; })) ||
+                             (navigator.language && navigator.language.indexOf('fa') === 0);
+
+          var activeLang = storedLang || (isIranTimezone || isPersianNav ? 'fa' : 'en');
+          document.documentElement.setAttribute('lang', activeLang);
+          document.documentElement.setAttribute('dir', activeLang === 'fa' ? 'rtl' : 'ltr');
+        } catch (e) {}
+      })();
+    </script>
+    <script type="module" crossorigin src="/assets/index-DBA5PpYE.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/vendor-react-DtHNUrKC.js">
+    <link rel="modulepreload" crossorigin href="/assets/vendor-query-DOTE-_Nb.js">
+    <link rel="modulepreload" crossorigin href="/assets/vendor-motion-DKaytZ1_.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-B0WiMcUq.css">
+  </head>
+  <body>
+    <div id="root">
+    <article style="max-width: 800px; margin: auto; padding: 2rem 1rem;">
+      <header>
+        <p><a href="/blog">&larr; Back to all articles</a></p>
+        <h1>YOLOv8 for Candlestick Patterns: A FintechPlus Case Study</h1>
+        <p>Published: <time datetime="2026-07-09">2026-07-09</time> by Abolfazl Abbasi</p>
+        <p>Tags: Computer Vision, YOLOv8, Trading, Python, Case Study</p>
+      </header>
+      <div class="article-content">
+        <p><strong>A transparent note on an internal FintechPlus result and how it differs from my public pretrained-model experiment.</strong></p>
+        <hr />
+        <div class="article-content-body">
+          <h2>YOLOv8 for Candlestick Patterns: A FintechPlus Case Study</h2>
+<p>At **FintechPlus**, I worked on a private YOLOv8-based candlestick chart-pattern detection project. The recorded internal test result was **97% mAP@0.5**.</p>
+<p>This is an internal project result. The client dataset, model weights, experiment logs, and implementation remain private, so the metric is not presented as an independently reproducible public benchmark.</p>
+<h2>Public experiment</h2>
+<p>My public [`stock-market-pattern-detection`](https://github.com/abbasi0abolfazl/stock-market-pattern-detection) repository is a separate proof of concept. It generates chart images from OHLC data and runs inference with the public pretrained `foduucom/stockmarket-pattern-detection-yolov8` model.</p>
+<p>The public repository does **not** contain the private FintechPlus training artifacts and does **not** reproduce the internal 97% result.</p>
+<h2>Why this distinction matters</h2>
+<p>Private case-study results and reproducible public evidence serve different purposes. Publishing them separately makes the scope of each claim clear:</p>
+<ul>
+<li>**Private FintechPlus case study:** internal result of 97% mAP@0.5</li>
+<li>**Public GitHub experiment:** reproducible preprocessing and inference using a public pretrained model</li>
+</ul>
+<p>This separation keeps the project history visible without implying that the public repository contains evidence it does not provide.</p>
+        </div>
+      </div>
+    </article>
+  </div>
+  </body>
+</html>

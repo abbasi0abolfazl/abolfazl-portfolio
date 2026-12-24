@@ -43,7 +43,7 @@ export default function Demos() {
 
   return (
     <main className="pt-24 pb-16 px-4 min-h-screen">
-      <Seo metadata={demosSeo()} />
+      <Seo metadata={demosSeo(lang)} />
       <div className="max-w-4xl mx-auto">
         <SectionHeading
           title={tr('demos_title')}

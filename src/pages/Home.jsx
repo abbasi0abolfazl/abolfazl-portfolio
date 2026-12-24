@@ -3,6 +3,8 @@ import Hero from '../components/portfolio/Hero';
 import Seo from '../components/Seo';
 import { homeSeo } from '@/lib/seoData';
 
+import { useLang } from '@/lib/LanguageContext';
+
 const About = lazy(() => import('../components/portfolio/About'));
 const Skills = lazy(() => import('../components/portfolio/Skills'));
 const Experience = lazy(() => import('../components/portfolio/Experience'));
@@ -13,6 +15,7 @@ const Education = lazy(() => import('../components/portfolio/Education'));
 const Contact = lazy(() => import('../components/portfolio/Contact'));
 
 export default function Home() {
+  const { lang } = useLang();
   useEffect(() => {
     if (window.location.hash) {
       const id = window.location.hash.replace('#', '');
@@ -28,7 +31,7 @@ export default function Home() {
 
   return (
     <main>
-      <Seo metadata={homeSeo()} />
+      <Seo metadata={homeSeo(lang)} />
       <Hero />
       <Suspense fallback={null}>
         <About />

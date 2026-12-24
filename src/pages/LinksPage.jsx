@@ -110,7 +110,7 @@ export default function LinksPage() {
 
   return (
     <div className="min-h-screen pt-24 pb-20 px-4" dir={dir}>
-      <Seo metadata={linksSeo()} />
+      <Seo metadata={linksSeo(lang)} />
 
       <div className="max-w-xl mx-auto space-y-8">
         {/* Profile & Monogram Banner */}

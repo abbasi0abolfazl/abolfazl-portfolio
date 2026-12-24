@@ -1,0 +1,871 @@
+{
+  "generatedAt": "2026-12-24T14:16:00.230Z",
+  "productionBaseline": [
+    {
+      "name": "en-home",
+      "url": "https://abolfazlabbasi.com/",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "locale": "en-US",
+      "httpStatus": 200,
+      "finalUrl": "https://abolfazlabbasi.com/",
+      "canonicalChangedByJs": false,
+      "rawDom": {
+        "lang": "en",
+        "dir": "ltr",
+        "title": "Abolfazl Abbasi | AI Systems Engineer & Quant Developer",
+        "description": "AI Systems Engineer and Quant Developer building production LLM, RAG, market-data, and algorithmic-trading systems.",
+        "canonical": "https://abolfazlabbasi.com/",
+        "canonicalCount": 1,
+        "ogUrl": "https://abolfazlabbasi.com/",
+        "h1": "Abolfazl Abbasi | AI Systems Engineer & Quant Developer",
+        "hreflangs": [
+          {
+            "hreflang": "en",
+            "href": "https://abolfazlabbasi.com/"
+          },
+          {
+            "hreflang": "fa",
+            "href": "https://fa.abolfazlabbasi.com/"
+          },
+          {
+            "hreflang": "x-default",
+            "href": "https://abolfazlabbasi.com/"
+          }
+        ],
+        "ldUrl": "https://abolfazlabbasi.com/",
+        "bodyTextLen": 4499
+      },
+      "renderedDom": {
+        "lang": "en",
+        "dir": "ltr",
+        "title": "Abolfazl Abbasi | AI Systems Engineer & Quant Developer",
+        "description": "AI Systems Engineer and Quant Developer building production LLM, RAG, market-data, and algorithmic-trading systems.",
+        "canonical": "https://abolfazlabbasi.com/",
+        "canonicalCount": 1,
+        "ogUrl": "https://abolfazlabbasi.com/",
+        "h1": "AbolfazlAbbasi — KEYHAN: Engineering Cosmic Order out of Algorithmic Chaos",
+        "hreflangs": [
+          {
+            "hreflang": "en",
+            "href": "https://abolfazlabbasi.com/"
+          },
+          {
+            "hreflang": "fa",
+            "href": "https://fa.abolfazlabbasi.com/"
+          },
+          {
+            "hreflang": "x-default",
+            "href": "https://abolfazlabbasi.com/"
+          }
+        ],
+        "ldUrl": "https://abolfazlabbasi.com/",
+        "bodyTextLen": 9169
+      },
+      "consoleErrors": [],
+      "failedRequests": []
+    },
+    {
+      "name": "en-home-mobile",
+      "url": "https://abolfazlabbasi.com/",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "locale": "en-US",
+      "httpStatus": 200,
+      "finalUrl": "https://abolfazlabbasi.com/",
+      "canonicalChangedByJs": false,
+      "rawDom": {
+        "lang": "en",
+        "dir": "ltr",
+        "title": "Abolfazl Abbasi | AI Systems Engineer & Quant Developer",
+        "description": "AI Systems Engineer and Quant Developer building production LLM, RAG, market-data, and algorithmic-trading systems.",
+        "canonical": "https://abolfazlabbasi.com/",
+        "canonicalCount": 1,
+        "ogUrl": "https://abolfazlabbasi.com/",
+        "h1": "Abolfazl Abbasi | AI Systems Engineer & Quant Developer",
+        "hreflangs": [
+          {
+            "hreflang": "en",
+            "href": "https://abolfazlabbasi.com/"
+          },
+          {
+            "hreflang": "fa",
+            "href": "https://fa.abolfazlabbasi.com/"
+          },
+          {
+            "hreflang": "x-default",
+            "href": "https://abolfazlabbasi.com/"
+          }
+        ],
+        "ldUrl": "https://abolfazlabbasi.com/",
+        "bodyTextLen": 4499
+      },
+      "renderedDom": {
+        "lang": "en",
+        "dir": "ltr",
+        "title": "Abolfazl Abbasi | AI Systems Engineer & Quant Developer",
+        "description": "AI Systems Engineer and Quant Developer building production LLM, RAG, market-data, and algorithmic-trading systems.",
+        "canonical": "https://abolfazlabbasi.com/",
+        "canonicalCount": 1,
+        "ogUrl": "https://abolfazlabbasi.com/",
+        "h1": "AbolfazlAbbasi — KEYHAN: Engineering Cosmic Order out of Algorithmic Chaos",
+        "hreflangs": [
+          {
+            "hreflang": "en",
+            "href": "https://abolfazlabbasi.com/"
+          },
+          {
+            "hreflang": "fa",
+            "href": "https://fa.abolfazlabbasi.com/"
+          },
+          {
+            "hreflang": "x-default",
+            "href": "https://abolfazlabbasi.com/"
+          }
+        ],
+        "ldUrl": "https://abolfazlabbasi.com/",
+        "bodyTextLen": 8942
+      },
+      "consoleErrors": [],
+      "failedRequests": [
+        {
+          "url": "https://api.github.com/users/abbasi0abolfazl/repos?per_page=100&sort=updated",
+          "reason": "net::ERR_ABORTED"
+        }
+      ]
+    },
+    {
+      "name": "en-project",
+      "url": "https://abolfazlabbasi.com/projects/ai-dubbing-studio/",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "locale": "en-US",
+      "httpStatus": 200,
+      "finalUrl": "https://abolfazlabbasi.com/projects/ai-dubbing-studio/",
+      "canonicalChangedByJs": true,
+      "rawDom": {
+        "lang": "en",
+        "dir": "ltr",
+        "title": "AI Dubbing Studio (Autonomous Localization) | Abolfazl Abbasi",
+        "description": "An enterprise-grade, on-premise AI video dubbing suite that converts foreign speech to synchronized Persian audio in under 3 minutes. Features Faster-Whisper VAD segmentation, neural voice synthesis, dynamic Rubberband acoustic time-stretching, background music ducking, and subpath reverse proxy deployment.",
+        "canonical": "https://abolfazlabbasi.com/projects/ai-dubbing-studio/",
+        "canonicalCount": 1,
+        "ogUrl": "https://abolfazlabbasi.com/projects/ai-dubbing-studio",
+        "h1": "AI Dubbing Studio (Autonomous Localization)",
+        "hreflangs": [
+          {
+            "hreflang": "en",
+            "href": "https://abolfazlabbasi.com/projects/ai-dubbing-studio/"
+          },
+          {
+            "hreflang": "fa",
+            "href": "https://fa.abolfazlabbasi.com/projects/ai-dubbing-studio/"
+          },
+          {
+            "hreflang": "x-default",
+            "href": "https://abolfazlabbasi.com/projects/ai-dubbing-studio/"
+          }
+        ],
+        "ldUrl": "https://abolfazlabbasi.com/projects/ai-dubbing-studio",
+        "bodyTextLen": 1857
+      },
+      "renderedDom": {
+        "lang": "en",
+        "dir": "ltr",
+        "title": "AI Dubbing Studio (Autonomous Localization) | Abolfazl Abbasi",
+        "description": "An enterprise-grade, on-premise AI video dubbing suite that converts foreign speech to synchronized Persian audio in under 3 minutes. Features Faster-Whisper VAD segmentation, neural voice synthesis, dynamic Rubberband acoustic time-stretching, background music ducking, and subpath reverse proxy deployment.",
+        "canonical": "https://abolfazlabbasi.com/projects/ai-dubbing-studio",
+        "canonicalCount": 1,
+        "ogUrl": "https://abolfazlabbasi.com/projects/ai-dubbing-studio",
+        "h1": "AI Dubbing Studio (Autonomous Localization)",
+        "hreflangs": [
+          {
+            "hreflang": "en",
+            "href": "https://abolfazlabbasi.com/projects/ai-dubbing-studio"
+          },
+          {
+            "hreflang": "fa",
+            "href": "https://fa.abolfazlabbasi.com/projects/ai-dubbing-studio"
+          },
+          {
+            "hreflang": "x-default",
+            "href": "https://abolfazlabbasi.com/projects/ai-dubbing-studio"
+          }
+        ],
+        "ldUrl": "https://abolfazlabbasi.com/projects/ai-dubbing-studio",
+        "bodyTextLen": 3658
+      },
+      "consoleErrors": [],
+      "failedRequests": []
+    },
+    {
+      "name": "en-blog-post",
+      "url": "https://abolfazlabbasi.com/blog/yolov8-candlestick-chart-patterns/",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "locale": "en-US",
+      "httpStatus": 200,
+      "finalUrl": "https://abolfazlabbasi.com/blog/yolov8-candlestick-chart-patterns/",
+      "canonicalChangedByJs": true,
+      "rawDom": {
+        "lang": "en",
+        "dir": "ltr",
+        "title": "YOLOv8 for Candlestick Patterns: A FintechPlus Case Study | Abolfazl Abbasi",
+        "description": "A transparent note on an internal FintechPlus result and how it differs from my public pretrained-model experiment.",
+        "canonical": "https://abolfazlabbasi.com/blog/yolov8-candlestick-chart-patterns/",
+        "canonicalCount": 1,
+        "ogUrl": "https://abolfazlabbasi.com/blog/yolov8-candlestick-chart-patterns",
+        "h1": "YOLOv8 for Candlestick Patterns: A FintechPlus Case Study",
+        "hreflangs": [
+          {
+            "hreflang": "en",
+            "href": "https://abolfazlabbasi.com/blog/yolov8-candlestick-chart-patterns/"
+          },
+          {
+            "hreflang": "x-default",
+            "href": "https://abolfazlabbasi.com/blog/yolov8-candlestick-chart-patterns/"
+          }
+        ],
+        "ldUrl": "https://abolfazlabbasi.com/blog/yolov8-candlestick-chart-patterns",
+        "bodyTextLen": 1663
+      },
+      "renderedDom": {
+        "lang": "en",
+        "dir": "ltr",
+        "title": "YOLOv8 for Candlestick Patterns: A FintechPlus Case Study | Abolfazl Abbasi",
+        "description": "A transparent note on an internal FintechPlus result and how it differs from my public pretrained-model experiment.",
+        "canonical": "https://abolfazlabbasi.com/blog/yolov8-candlestick-chart-patterns",
+        "canonicalCount": 1,
+        "ogUrl": "https://abolfazlabbasi.com/blog/yolov8-candlestick-chart-patterns",
+        "h1": "YOLOv8 for Candlestick Patterns: A FintechPlus Case Study",
+        "hreflangs": [
+          {
+            "hreflang": "en",
+            "href": "https://abolfazlabbasi.com/blog/yolov8-candlestick-chart-patterns"
+          },
+          {
+            "hreflang": "x-default",
+            "href": "https://abolfazlabbasi.com/blog/yolov8-candlestick-chart-patterns"
+          }
+        ],
+        "ldUrl": "https://abolfazlabbasi.com/blog/yolov8-candlestick-chart-patterns",
+        "bodyTextLen": 2125
+      },
+      "consoleErrors": [],
+      "failedRequests": []
+    },
+    {
+      "name": "fa-home",
+      "url": "https://fa.abolfazlabbasi.com/",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "locale": "fa-IR",
+      "httpStatus": 200,
+      "finalUrl": "https://fa.abolfazlabbasi.com/",
+      "canonicalChangedByJs": false,
+      "rawDom": {
+        "lang": "fa",
+        "dir": "rtl",
+        "title": "Abolfazl Abbasi | AI Systems Engineer & Quant Developer",
+        "description": "AI Systems Engineer and Quant Developer building production LLM, RAG, market-data, and algorithmic-trading systems.",
+        "canonical": "https://fa.abolfazlabbasi.com/",
+        "canonicalCount": 1,
+        "ogUrl": "https://abolfazlabbasi.com/",
+        "h1": "ابوالفضل عباسی | مهندس سیستم‌های هوش مصنوعی و توسعه‌دهنده کوانت",
+        "hreflangs": [
+          {
+            "hreflang": "en",
+            "href": "https://abolfazlabbasi.com/"
+          },
+          {
+            "hreflang": "fa",
+            "href": "https://fa.abolfazlabbasi.com/"
+          },
+          {
+            "hreflang": "x-default",
+            "href": "https://abolfazlabbasi.com/"
+          }
+        ],
+        "ldUrl": "https://abolfazlabbasi.com/",
+        "bodyTextLen": 2618
+      },
+      "renderedDom": {
+        "lang": "fa",
+        "dir": "rtl",
+        "title": "Abolfazl Abbasi | AI Systems Engineer & Quant Developer",
+        "description": "AI Systems Engineer and Quant Developer building production LLM, RAG, market-data, and algorithmic-trading systems.",
+        "canonical": "https://fa.abolfazlabbasi.com/",
+        "canonicalCount": 1,
+        "ogUrl": "https://fa.abolfazlabbasi.com/",
+        "h1": "ابوالفضلعباسی — کیهان: معماری نظم از دل آشوب",
+        "hreflangs": [
+          {
+            "hreflang": "en",
+            "href": "https://abolfazlabbasi.com/"
+          },
+          {
+            "hreflang": "fa",
+            "href": "https://fa.abolfazlabbasi.com/"
+          },
+          {
+            "hreflang": "x-default",
+            "href": "https://abolfazlabbasi.com/"
+          }
+        ],
+        "ldUrl": "https://abolfazlabbasi.com/",
+        "bodyTextLen": 9296
+      },
+      "consoleErrors": [],
+      "failedRequests": []
+    },
+    {
+      "name": "fa-home-mobile",
+      "url": "https://fa.abolfazlabbasi.com/",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "locale": "fa-IR",
+      "httpStatus": 200,
+      "finalUrl": null,
+      "canonicalChangedByJs": true,
+      "rawDom": {
+        "lang": "fa",
+        "dir": "rtl",
+        "title": "Abolfazl Abbasi | AI Systems Engineer & Quant Developer",
+        "description": "AI Systems Engineer and Quant Developer building production LLM, RAG, market-data, and algorithmic-trading systems.",
+        "canonical": "https://fa.abolfazlabbasi.com/",
+        "canonicalCount": 1,
+        "ogUrl": "https://abolfazlabbasi.com/",
+        "h1": "ابوالفضل عباسی | مهندس سیستم‌های هوش مصنوعی و توسعه‌دهنده کوانت",
+        "hreflangs": [
+          {
+            "hreflang": "en",
+            "href": "https://abolfazlabbasi.com/"
+          },
+          {
+            "hreflang": "fa",
+            "href": "https://fa.abolfazlabbasi.com/"
+          },
+          {
+            "hreflang": "x-default",
+            "href": "https://abolfazlabbasi.com/"
+          }
+        ],
+        "ldUrl": "https://abolfazlabbasi.com/",
+        "bodyTextLen": 2618
+      },
+      "renderedDom": {
+        "error": "page.goto: Timeout 25000ms exceeded.\nCall log:\n\u001b[2m  - navigating to \"https://fa.abolfazlabbasi.com/\", waiting until \"networkidle\"\u001b[22m\n"
+      },
+      "consoleErrors": [],
+      "failedRequests": [
+        {
+          "url": "https://fa.abolfazlabbasi.com/",
+          "reason": "net::ERR_ABORTED"
+        }
+      ]
+    },
+    {
+      "name": "fa-project",
+      "url": "https://fa.abolfazlabbasi.com/projects/ai-dubbing-studio/",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "locale": "fa-IR",
+      "httpStatus": 200,
+      "finalUrl": "https://fa.abolfazlabbasi.com/projects/ai-dubbing-studio/",
+      "canonicalChangedByJs": true,
+      "rawDom": {
+        "lang": "fa",
+        "dir": "rtl",
+        "title": "AI Dubbing Studio (Autonomous Localization) | Abolfazl Abbasi",
+        "description": "An enterprise-grade, on-premise AI video dubbing suite that converts foreign speech to synchronized Persian audio in under 3 minutes. Features Faster-Whisper VAD segmentation, neural voice synthesis, dynamic Rubberband acoustic time-stretching, background music ducking, and subpath reverse proxy deployment.",
+        "canonical": "https://fa.abolfazlabbasi.com/projects/ai-dubbing-studio/",
+        "canonicalCount": 1,
+        "ogUrl": "https://abolfazlabbasi.com/projects/ai-dubbing-studio",
+        "h1": "AI Dubbing Studio (Autonomous Localization)",
+        "hreflangs": [
+          {
+            "hreflang": "en",
+            "href": "https://abolfazlabbasi.com/projects/ai-dubbing-studio/"
+          },
+          {
+            "hreflang": "fa",
+            "href": "https://fa.abolfazlabbasi.com/projects/ai-dubbing-studio/"
+          },
+          {
+            "hreflang": "x-default",
+            "href": "https://abolfazlabbasi.com/projects/ai-dubbing-studio/"
+          }
+        ],
+        "ldUrl": "https://abolfazlabbasi.com/projects/ai-dubbing-studio",
+        "bodyTextLen": 1857
+      },
+      "renderedDom": {
+        "lang": "fa",
+        "dir": "rtl",
+        "title": "استودیو دوبله خودکار و بومی‌سازی ویدیو با هوش مصنوعی | Abolfazl Abbasi",
+        "description": "سوئیت پروداکشن On-premise دوبله و بومی‌سازی ویدیو که صوت انگلیسی را در کمتر از ۳ دقیقه به فارسی همگام تبدیل می‌کند. مجهز به سگمنتیشن Faster-Whisper VAD، سنتز عصبی صوت، کشش زمانی آکوستیک Rubberband، داکینگ هوشمند موسیقی متن و استقرار معکوس پراکسی زیرمسیر.",
+        "canonical": "https://fa.abolfazlabbasi.com/projects/ai-dubbing-studio",
+        "canonicalCount": 1,
+        "ogUrl": "https://fa.abolfazlabbasi.com/projects/ai-dubbing-studio",
+        "h1": "استودیو دوبله خودکار و بومی‌سازی ویدیو با هوش مصنوعی",
+        "hreflangs": [
+          {
+            "hreflang": "en",
+            "href": "https://abolfazlabbasi.com/projects/ai-dubbing-studio"
+          },
+          {
+            "hreflang": "fa",
+            "href": "https://fa.abolfazlabbasi.com/projects/ai-dubbing-studio"
+          },
+          {
+            "hreflang": "x-default",
+            "href": "https://abolfazlabbasi.com/projects/ai-dubbing-studio"
+          }
+        ],
+        "ldUrl": "https://abolfazlabbasi.com/projects/ai-dubbing-studio",
+        "bodyTextLen": 3118
+      },
+      "consoleErrors": [],
+      "failedRequests": []
+    },
+    {
+      "name": "fa-contact",
+      "url": "https://fa.abolfazlabbasi.com/contact/",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "locale": "fa-IR",
+      "httpStatus": 200,
+      "finalUrl": "https://fa.abolfazlabbasi.com/contact/",
+      "canonicalChangedByJs": true,
+      "rawDom": {
+        "lang": "fa",
+        "dir": "rtl",
+        "title": "Contact Abolfazl Abbasi | AI Systems Engineer & Quant Developer",
+        "description": "Get in touch with Abolfazl Abbasi. Available for AI systems engineering, quantitative architectures, consulting, and technical collaboration.",
+        "canonical": "https://fa.abolfazlabbasi.com/contact/",
+        "canonicalCount": 1,
+        "ogUrl": "https://abolfazlabbasi.com/contact",
+        "h1": "Contact Abolfazl Abbasi | AI Systems Engineer & Quant Developer",
+        "hreflangs": [
+          {
+            "hreflang": "en",
+            "href": "https://abolfazlabbasi.com/contact/"
+          },
+          {
+            "hreflang": "fa",
+            "href": "https://fa.abolfazlabbasi.com/contact/"
+          },
+          {
+            "hreflang": "x-default",
+            "href": "https://abolfazlabbasi.com/contact/"
+          }
+        ],
+        "ldUrl": "https://abolfazlabbasi.com/contact",
+        "bodyTextLen": 418
+      },
+      "renderedDom": {
+        "lang": "fa",
+        "dir": "rtl",
+        "title": "Contact Abolfazl Abbasi | AI Systems Engineer & Quant Developer",
+        "description": "Get in touch with Abolfazl Abbasi. Available for AI systems engineering, quantitative architectures, consulting, and technical collaboration.",
+        "canonical": "https://fa.abolfazlabbasi.com/contact",
+        "canonicalCount": 1,
+        "ogUrl": "https://fa.abolfazlabbasi.com/contact",
+        "h1": "پل‌های ارتباط مستقیم",
+        "hreflangs": [
+          {
+            "hreflang": "en",
+            "href": "https://abolfazlabbasi.com/contact"
+          },
+          {
+            "hreflang": "fa",
+            "href": "https://fa.abolfazlabbasi.com/contact"
+          },
+          {
+            "hreflang": "x-default",
+            "href": "https://abolfazlabbasi.com/contact"
+          }
+        ],
+        "ldUrl": "https://abolfazlabbasi.com/contact",
+        "bodyTextLen": 1489
+      },
+      "consoleErrors": [],
+      "failedRequests": []
+    }
+  ],
+  "localPostFix": [
+    {
+      "name": "local-en-home",
+      "route": "/",
+      "httpStatus": 200,
+      "expectedStatus": 200,
+      "rawDom": {
+        "lang": "en",
+        "dir": "ltr",
+        "title": "Abolfazl Abbasi | AI Systems Engineer & Quant Developer",
+        "description": "AI Systems Engineer and Quant Developer building production LLM, RAG, market-data, and algorithmic-trading systems.",
+        "canonical": "https://abolfazlabbasi.com/",
+        "canonicalCount": 1,
+        "ogUrl": "https://abolfazlabbasi.com/",
+        "h1": "Abolfazl Abbasi | AI Systems Engineer & Quant Developer",
+        "hreflangs": [
+          {
+            "hreflang": "en",
+            "href": "https://abolfazlabbasi.com/"
+          },
+          {
+            "hreflang": "fa",
+            "href": "https://fa.abolfazlabbasi.com/"
+          },
+          {
+            "hreflang": "x-default",
+            "href": "https://abolfazlabbasi.com/"
+          }
+        ],
+        "ldUrl": "https://abolfazlabbasi.com/",
+        "bodyTextLen": 4514
+      },
+      "renderedDom": {
+        "lang": "fa",
+        "dir": "rtl",
+        "title": "ابوالفضل عباسی | مهندس سیستم‌های هوش مصنوعی و توسعه‌دهنده کوانت",
+        "description": "طراحی و پیاده‌سازی سیستم‌های پروداکشن هوش مصنوعی، LLM، RAG، پردازش زبان طبیعی فارسی، زیرساخت داده‌های مالی و معاملات الگوریتمی.",
+        "canonical": "https://abolfazlabbasi.com/",
+        "canonicalCount": 1,
+        "ogUrl": "https://abolfazlabbasi.com/",
+        "h1": "ابوالفضلعباسی — کیهان: معماری نظم از دل آشوب",
+        "hreflangs": [
+          {
+            "hreflang": "en",
+            "href": "https://abolfazlabbasi.com/"
+          },
+          {
+            "hreflang": "fa",
+            "href": "https://fa.abolfazlabbasi.com/"
+          },
+          {
+            "hreflang": "x-default",
+            "href": "https://abolfazlabbasi.com/"
+          }
+        ],
+        "ldUrl": "https://fa.abolfazlabbasi.com/",
+        "bodyTextLen": 9123
+      },
+      "consoleErrors": []
+    },
+    {
+      "name": "local-en-project",
+      "route": "/projects/ai-dubbing-studio/",
+      "httpStatus": 200,
+      "expectedStatus": 200,
+      "rawDom": {
+        "lang": "en",
+        "dir": "ltr",
+        "title": "AI Dubbing Studio (Autonomous Localization) | Abolfazl Abbasi",
+        "description": "An enterprise-grade, on-premise AI video dubbing suite that converts foreign speech to synchronized Persian audio in under 3 minutes. Features Faster-Whisper VAD segmentation, neural voice synthesis, dynamic Rubberband acoustic time-stretching, background music ducking, and subpath reverse proxy deployment.",
+        "canonical": "https://abolfazlabbasi.com/projects/ai-dubbing-studio/",
+        "canonicalCount": 1,
+        "ogUrl": "https://abolfazlabbasi.com/projects/ai-dubbing-studio/",
+        "h1": "AI Dubbing Studio (Autonomous Localization)",
+        "hreflangs": [
+          {
+            "hreflang": "en",
+            "href": "https://abolfazlabbasi.com/projects/ai-dubbing-studio/"
+          },
+          {
+            "hreflang": "fa",
+            "href": "https://fa.abolfazlabbasi.com/projects/ai-dubbing-studio/"
+          },
+          {
+            "hreflang": "x-default",
+            "href": "https://abolfazlabbasi.com/projects/ai-dubbing-studio/"
+          }
+        ],
+        "ldUrl": "https://abolfazlabbasi.com/projects/ai-dubbing-studio/",
+        "bodyTextLen": 2542
+      },
+      "renderedDom": {
+        "lang": "fa",
+        "dir": "rtl",
+        "title": "استودیو دوبله خودکار و بومی‌سازی ویدیو با هوش مصنوعی | ابوالفضل عباسی",
+        "description": "سوئیت پروداکشن On-premise دوبله و بومی‌سازی ویدیو که صوت انگلیسی را در کمتر از ۳ دقیقه به فارسی همگام تبدیل می‌کند. مجهز به سگمنتیشن Faster-Whisper VAD، سنتز عصبی صوت، کشش زمانی آکوستیک Rubberband، داکینگ هوشمند موسیقی متن و استقرار معکوس پراکسی زیرمسیر.",
+        "canonical": "https://abolfazlabbasi.com/projects/ai-dubbing-studio/",
+        "canonicalCount": 1,
+        "ogUrl": "https://abolfazlabbasi.com/projects/ai-dubbing-studio/",
+        "h1": "استودیو دوبله خودکار و بومی‌سازی ویدیو با هوش مصنوعی",
+        "hreflangs": [
+          {
+            "hreflang": "en",
+            "href": "https://abolfazlabbasi.com/projects/ai-dubbing-studio/"
+          },
+          {
+            "hreflang": "fa",
+            "href": "https://fa.abolfazlabbasi.com/projects/ai-dubbing-studio/"
+          },
+          {
+            "hreflang": "x-default",
+            "href": "https://abolfazlabbasi.com/projects/ai-dubbing-studio/"
+          }
+        ],
+        "ldUrl": "https://fa.abolfazlabbasi.com/projects/ai-dubbing-studio/",
+        "bodyTextLen": 3118
+      },
+      "consoleErrors": []
+    },
+    {
+      "name": "local-en-blog-post",
+      "route": "/blog/yolov8-candlestick-chart-patterns/",
+      "httpStatus": 200,
+      "expectedStatus": 200,
+      "rawDom": {
+        "lang": "en",
+        "dir": "ltr",
+        "title": "YOLOv8 for Candlestick Patterns: A FintechPlus Case Study | Abolfazl Abbasi",
+        "description": "A transparent note on an internal FintechPlus result and how it differs from my public pretrained-model experiment.",
+        "canonical": "https://abolfazlabbasi.com/blog/yolov8-candlestick-chart-patterns/",
+        "canonicalCount": 1,
+        "ogUrl": "https://abolfazlabbasi.com/blog/yolov8-candlestick-chart-patterns/",
+        "h1": "YOLOv8 for Candlestick Patterns: A FintechPlus Case Study",
+        "hreflangs": [
+          {
+            "hreflang": "en",
+            "href": "https://abolfazlabbasi.com/blog/yolov8-candlestick-chart-patterns/"
+          },
+          {
+            "hreflang": "x-default",
+            "href": "https://abolfazlabbasi.com/blog/yolov8-candlestick-chart-patterns/"
+          }
+        ],
+        "ldUrl": "https://abolfazlabbasi.com/blog/yolov8-candlestick-chart-patterns/",
+        "bodyTextLen": 1663
+      },
+      "renderedDom": {
+        "lang": "fa",
+        "dir": "rtl",
+        "title": "YOLOv8 for Candlestick Patterns: A FintechPlus Case Study | Abolfazl Abbasi",
+        "description": "A transparent note on an internal FintechPlus result and how it differs from my public pretrained-model experiment.",
+        "canonical": "https://abolfazlabbasi.com/blog/yolov8-candlestick-chart-patterns/",
+        "canonicalCount": 1,
+        "ogUrl": "https://abolfazlabbasi.com/blog/yolov8-candlestick-chart-patterns/",
+        "h1": "YOLOv8 for Candlestick Patterns: A FintechPlus Case Study",
+        "hreflangs": [
+          {
+            "hreflang": "en",
+            "href": "https://abolfazlabbasi.com/blog/yolov8-candlestick-chart-patterns/"
+          },
+          {
+            "hreflang": "x-default",
+            "href": "https://abolfazlabbasi.com/blog/yolov8-candlestick-chart-patterns/"
+          }
+        ],
+        "ldUrl": "https://abolfazlabbasi.com/blog/yolov8-candlestick-chart-patterns/",
+        "bodyTextLen": 2239
+      },
+      "consoleErrors": []
+    },
+    {
+      "name": "local-fa-home",
+      "route": "/",
+      "httpStatus": 200,
+      "expectedStatus": 200,
+      "rawDom": {
+        "lang": "fa",
+        "dir": "rtl",
+        "title": "ابوالفضل عباسی | مهندس سیستم‌های هوش مصنوعی و توسعه‌دهنده کوانت",
+        "description": "طراحی و پیاده‌سازی سیستم‌های پروداکشن هوش مصنوعی، LLM، RAG، پردازش زبان طبیعی فارسی، زیرساخت داده‌های مالی و معاملات الگوریتمی.",
+        "canonical": "https://fa.abolfazlabbasi.com/",
+        "canonicalCount": 1,
+        "ogUrl": "https://fa.abolfazlabbasi.com/",
+        "h1": "ابوالفضل عباسی | مهندس سیستم‌های هوش مصنوعی و توسعه‌دهنده کوانت",
+        "hreflangs": [
+          {
+            "hreflang": "en",
+            "href": "https://abolfazlabbasi.com/"
+          },
+          {
+            "hreflang": "fa",
+            "href": "https://fa.abolfazlabbasi.com/"
+          },
+          {
+            "hreflang": "x-default",
+            "href": "https://abolfazlabbasi.com/"
+          }
+        ],
+        "ldUrl": "https://fa.abolfazlabbasi.com/",
+        "bodyTextLen": 4446
+      },
+      "renderedDom": {
+        "lang": "fa",
+        "dir": "rtl",
+        "title": "ابوالفضل عباسی | مهندس سیستم‌های هوش مصنوعی و توسعه‌دهنده کوانت",
+        "description": "طراحی و پیاده‌سازی سیستم‌های پروداکشن هوش مصنوعی، LLM، RAG، پردازش زبان طبیعی فارسی، زیرساخت داده‌های مالی و معاملات الگوریتمی.",
+        "canonical": "https://abolfazlabbasi.com/",
+        "canonicalCount": 1,
+        "ogUrl": "https://abolfazlabbasi.com/",
+        "h1": "ابوالفضلعباسی — کیهان: معماری نظم از دل آشوب",
+        "hreflangs": [
+          {
+            "hreflang": "en",
+            "href": "https://abolfazlabbasi.com/"
+          },
+          {
+            "hreflang": "fa",
+            "href": "https://fa.abolfazlabbasi.com/"
+          },
+          {
+            "hreflang": "x-default",
+            "href": "https://abolfazlabbasi.com/"
+          }
+        ],
+        "ldUrl": "https://fa.abolfazlabbasi.com/",
+        "bodyTextLen": 9123
+      },
+      "consoleErrors": []
+    },
+    {
+      "name": "local-fa-project",
+      "route": "/projects/ai-dubbing-studio/",
+      "httpStatus": 200,
+      "expectedStatus": 200,
+      "rawDom": {
+        "lang": "fa",
+        "dir": "rtl",
+        "title": "استودیو دوبله خودکار و بومی‌سازی ویدیو با هوش مصنوعی | ابوالفضل عباسی",
+        "description": "سوئیت پروداکشن On-premise دوبله و بومی‌سازی ویدیو که صوت انگلیسی را در کمتر از ۳ دقیقه به فارسی همگام تبدیل می‌کند. مجهز به سگمنتیشن Faster-Whisper VAD، سنتز عصبی صوت، کشش زمانی آکوستیک Rubberband، داکینگ هوشمند موسیقی متن و استقرار معکوس پراکسی زیرمسیر.",
+        "canonical": "https://fa.abolfazlabbasi.com/projects/ai-dubbing-studio/",
+        "canonicalCount": 1,
+        "ogUrl": "https://fa.abolfazlabbasi.com/projects/ai-dubbing-studio/",
+        "h1": "استودیو دوبله خودکار و بومی‌سازی ویدیو با هوش مصنوعی",
+        "hreflangs": [
+          {
+            "hreflang": "en",
+            "href": "https://abolfazlabbasi.com/projects/ai-dubbing-studio/"
+          },
+          {
+            "hreflang": "fa",
+            "href": "https://fa.abolfazlabbasi.com/projects/ai-dubbing-studio/"
+          },
+          {
+            "hreflang": "x-default",
+            "href": "https://abolfazlabbasi.com/projects/ai-dubbing-studio/"
+          }
+        ],
+        "ldUrl": "https://fa.abolfazlabbasi.com/projects/ai-dubbing-studio/",
+        "bodyTextLen": 1951
+      },
+      "renderedDom": {
+        "lang": "fa",
+        "dir": "rtl",
+        "title": "استودیو دوبله خودکار و بومی‌سازی ویدیو با هوش مصنوعی | ابوالفضل عباسی",
+        "description": "سوئیت پروداکشن On-premise دوبله و بومی‌سازی ویدیو که صوت انگلیسی را در کمتر از ۳ دقیقه به فارسی همگام تبدیل می‌کند. مجهز به سگمنتیشن Faster-Whisper VAD، سنتز عصبی صوت، کشش زمانی آکوستیک Rubberband، داکینگ هوشمند موسیقی متن و استقرار معکوس پراکسی زیرمسیر.",
+        "canonical": "https://abolfazlabbasi.com/projects/ai-dubbing-studio/",
+        "canonicalCount": 1,
+        "ogUrl": "https://abolfazlabbasi.com/projects/ai-dubbing-studio/",
+        "h1": "استودیو دوبله خودکار و بومی‌سازی ویدیو با هوش مصنوعی",
+        "hreflangs": [
+          {
+            "hreflang": "en",
+            "href": "https://abolfazlabbasi.com/projects/ai-dubbing-studio/"
+          },
+          {
+            "hreflang": "fa",
+            "href": "https://fa.abolfazlabbasi.com/projects/ai-dubbing-studio/"
+          },
+          {
+            "hreflang": "x-default",
+            "href": "https://abolfazlabbasi.com/projects/ai-dubbing-studio/"
+          }
+        ],
+        "ldUrl": "https://fa.abolfazlabbasi.com/projects/ai-dubbing-studio/",
+        "bodyTextLen": 3118
+      },
+      "consoleErrors": []
+    },
+    {
+      "name": "local-en-404",
+      "route": "/non-existent-route-test/",
+      "httpStatus": 404,
+      "expectedStatus": 404,
+      "rawDom": {
+        "lang": "en",
+        "dir": "ltr",
+        "title": "404 - Page Not Found | Abolfazl Abbasi",
+        "description": "The requested page could not be found.",
+        "canonical": null,
+        "canonicalCount": 0,
+        "ogUrl": null,
+        "h1": "404 — Page Not Found",
+        "hreflangs": [],
+        "ldUrl": null,
+        "bodyTextLen": 98
+      },
+      "renderedDom": {
+        "lang": "fa",
+        "dir": "rtl",
+        "title": "404 - Page Not Found | Abolfazl Abbasi",
+        "description": "The requested page could not be found.",
+        "canonical": null,
+        "canonicalCount": 0,
+        "ogUrl": null,
+        "h1": "صفحه مورد نظر یافت نشد",
+        "hreflangs": [],
+        "ldUrl": null,
+        "bodyTextLen": 116
+      },
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ]
+    },
+    {
+      "name": "local-fa-404",
+      "route": "/non-existent-route-test/",
+      "httpStatus": 404,
+      "expectedStatus": 404,
+      "rawDom": {
+        "lang": "fa",
+        "dir": "rtl",
+        "title": "۴۰۴ - صفحه پیدا نشد | ابوالفضل عباسی",
+        "description": "صفحه مورد نظر یافت نشد.",
+        "canonical": null,
+        "canonicalCount": 0,
+        "ogUrl": null,
+        "h1": "۴۰۴ — صفحه مورد نظر یافت نشد",
+        "hreflangs": [],
+        "ldUrl": null,
+        "bodyTextLen": 118
+      },
+      "renderedDom": {
+        "lang": "fa",
+        "dir": "rtl",
+        "title": "۴۰۴ - صفحه پیدا نشد | ابوالفضل عباسی",
+        "description": "صفحه مورد نظر یافت نشد.",
+        "canonical": null,
+        "canonicalCount": 0,
+        "ogUrl": null,
+        "h1": "صفحه مورد نظر یافت نشد",
+        "hreflangs": [],
+        "ldUrl": null,
+        "bodyTextLen": 116
+      },
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ]
+    }
+  ]
+}

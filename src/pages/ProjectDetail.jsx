@@ -54,7 +54,7 @@ export default function ProjectDetail() {
   if (!project) {
     return (
       <main className="pt-24 pb-16 px-4 min-h-screen flex items-center justify-center">
-        <Seo metadata={homeSeo()} />
+        <Seo metadata={homeSeo(lang)} />
         <div className="text-center">
           <h1 className="text-2xl font-bold text-foreground mb-2">
             {lang === 'fa' ? 'سیستم مورد نظر یافت نشد' : 'Project Not Found'}
@@ -72,7 +72,7 @@ export default function ProjectDetail() {
 
   return (
     <main className="pt-24 pb-16 px-4 min-h-screen">
-      <Seo metadata={projectSeo(project)} />
+      <Seo metadata={projectSeo(project, lang)} />
       <div className="max-w-3xl mx-auto">
         {/* Back button */}
         <button

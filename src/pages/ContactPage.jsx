@@ -184,7 +184,7 @@ export default function ContactPage() {
 
   return (
     <div className="min-h-screen pt-24 pb-20 px-4" dir={dir}>
-      <Seo metadata={contactSeo()} />
+      <Seo metadata={contactSeo(lang)} />
 
       <div className="max-w-5xl mx-auto space-y-12">
         {/* Navigation Breadcrumb */}
