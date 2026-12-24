@@ -1,0 +1,194 @@
+
+
+<!doctype html>
+<html lang="en" dir="ltr" class="dark" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preload" href="/fonts/Vazirmatn-Variable.woff2" as="font" type="font/woff2" crossorigin />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#60a5fa" />
+    <link rel="manifest" href="/manifest.json" />
+    <!-- seo:meta:start -->
+    <title data-seo="title">Abolfazl Abbasi | AI Systems Engineer &amp; Quant Developer</title>
+    <meta data-seo="description" name="description" content="AI Systems Engineer and Quant Developer building production LLM, RAG, market-data, and algorithmic-trading systems." />
+    <link data-seo="canonical" rel="canonical" href="https://abolfazlabbasi.com/" />
+    <link data-seo="hreflang-en" rel="alternate" hreflang="en" href="https://abolfazlabbasi.com/" />
+    <link data-seo="hreflang-fa" rel="alternate" hreflang="fa" href="https://fa.abolfazlabbasi.com/" />
+    <link data-seo="hreflang-default" rel="alternate" hreflang="x-default" href="https://abolfazlabbasi.com/" />
+
+    <!-- Open Graph -->
+    <meta data-seo="og:title" property="og:title" content="Abolfazl Abbasi | AI Systems Engineer &amp; Quant Developer" />
+    <meta data-seo="og:description" property="og:description" content="AI Systems Engineer and Quant Developer building production LLM, RAG, market-data, and algorithmic-trading systems." />
+    <meta data-seo="og:type" property="og:type" content="website" />
+    <meta data-seo="og:site_name" property="og:site_name" content="Abolfazl Abbasi" />
+    <meta data-seo="og:url" property="og:url" content="https://abolfazlabbasi.com/" />
+    <meta data-seo="og:image" property="og:image" content="https://abolfazlabbasi.com/og-image.png" />
+
+    <!-- Twitter -->
+    <meta data-seo="twitter:card" name="twitter:card" content="summary_large_image" />
+    <meta data-seo="twitter:title" name="twitter:title" content="Abolfazl Abbasi | AI Systems Engineer &amp; Quant Developer" />
+    <meta data-seo="twitter:description" name="twitter:description" content="AI Systems Engineer and Quant Developer building production LLM, RAG, market-data, and algorithmic-trading systems." />
+    <meta data-seo="twitter:image" name="twitter:image" content="https://abolfazlabbasi.com/og-image.png" />
+    <script data-seo="structured-data" type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Abolfazl Abbasi","url":"https://abolfazlabbasi.com/","image":"https://abolfazlabbasi.com/og-image.png","jobTitle":"AI Systems Engineer and Quant Developer","email":"contact@abolfazlabbasi.com","sameAs":["https://github.com/abbasi0abolfazl","https://www.linkedin.com/in/abbasi-abolfazl/"],"knowsAbout":["Large Language Models","Retrieval-Augmented Generation","Natural Language Processing","Computer Vision","Quantitative Development"]}</script>
+    <!-- seo:meta:end -->
+    <script>
+      (function() {
+        try {
+          var stored = localStorage.getItem('theme');
+          var theme = stored || 'dark';
+          if (theme === 'dark') {
+            document.documentElement.classList.add('dark');
+            document.documentElement.classList.remove('light');
+            document.documentElement.setAttribute('data-theme', 'dark');
+            document.documentElement.style.colorScheme = 'dark';
+          } else {
+            document.documentElement.classList.remove('dark');
+            document.documentElement.classList.add('light');
+            document.documentElement.setAttribute('data-theme', 'light');
+            document.documentElement.style.colorScheme = 'light';
+          }
+
+          var storedLang = localStorage.getItem('portfolio_lang');
+          var isIranTimezone = false;
+          try {
+            var tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+            isIranTimezone = tz.indexOf('Tehran') !== -1;
+          } catch (e) {}
+          var isPersianNav = (navigator.languages && navigator.languages.some(function(l) { return l.indexOf('fa') === 0; })) ||
+                             (navigator.language && navigator.language.indexOf('fa') === 0);
+
+          var activeLang = storedLang || (isIranTimezone || isPersianNav ? 'fa' : 'en');
+          document.documentElement.setAttribute('lang', activeLang);
+          document.documentElement.setAttribute('dir', activeLang === 'fa' ? 'rtl' : 'ltr');
+        } catch (e) {}
+      })();
+    </script>
+    <script type="module" crossorigin src="/assets/index-DBA5PpYE.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/vendor-react-DtHNUrKC.js">
+    <link rel="modulepreload" crossorigin href="/assets/vendor-query-DOTE-_Nb.js">
+    <link rel="modulepreload" crossorigin href="/assets/vendor-motion-DKaytZ1_.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-B0WiMcUq.css">
+  </head>
+  <body>
+    <div id="root">
+    <header style="padding: 2rem 1rem; max-width: 1200px; margin: auto;">
+      <h1>Abolfazl Abbasi | AI Systems Engineer &amp; Quant Developer</h1>
+      <p>Building production LLM, RAG, market-data research infrastructure, and algorithmic trading systems.</p>
+      <nav>
+        <a href="/#about">About</a> | <a href="/#projects">Projects</a> | <a href="/blog/">Blog</a> | <a href="/links/">Links</a> | <a href="/contact/">Contact</a>
+      </nav>
+    </header>
+    <main style="max-width: 1200px; margin: auto; padding: 1rem;">
+      <section id="featured-projects">
+        <h2>Featured Engineering Projects</h2>
+        <ul>
+          
+            <li>
+              <h3><a href="/projects/ai-dubbing-studio/">AI Dubbing Studio (Autonomous Localization)</a></h3>
+              <p>An enterprise-grade, on-premise AI video dubbing suite that converts foreign speech to synchronized Persian audio in under 3 minutes. Features Faster-Whisper VAD segmentation, neural voice synthesis, dynamic Rubberband acoustic time-stretching, background music ducking, and subpath reverse proxy deployment.</p>
+              <small>Tech: Python, Faster-Whisper, Neural TTS, FFmpeg, React 18, Docker, Waitress, Nginx/Apache</small>
+            </li>
+          
+            <li>
+              <h3><a href="/projects/social-media-intelligence-platform/">Social Media Intelligence Platform</a></h3>
+              <p>A resilient X (Twitter) crawler that runs unattended for hours — with database-driven selectors, self-healing browser automation, ban detection, and live Telegram monitoring. The working core of a broader multi-platform aggregator.</p>
+              <small>Tech: Python, Selenium, BeautifulSoup4, MySQL, Telegram Bot API, Linux/systemd</small>
+            </li>
+          
+            <li>
+              <h3><a href="/projects/sentiment-emotion-detection/">Sentiment &amp; Emotion Detection</a></h3>
+              <p>Multi-class emotion classification system fine-tuned on BERT for Persian text, achieving high accuracy across 8 emotion categories.</p>
+              <small>Tech: BERT, HuggingFace, ChatGPT API, Python, NLP</small>
+            </li>
+          
+            <li>
+              <h3><a href="/projects/chart-pattern-detector/">Chart Pattern Detection Experiment</a></h3>
+              <p>A reproducible proof of concept that generates candlestick images from OHLC data and applies a public pretrained YOLOv8 model to identify chart patterns.</p>
+              <small>Tech: YOLOv8, Computer Vision, Trading, Python</small>
+            </li>
+          
+            <li>
+              <h3><a href="/projects/forex-trading-bot/">Automated Forex Trading Bot &amp; Risk Engine</a></h3>
+              <p>Real-time Forex trading system with RSI divergence strategies, adaptive lot sizing, trailing stops, and Redis-cached news-based trading suspension.</p>
+              <small>Tech: MetaTrader, Redis, PostgreSQL, Python</small>
+            </li>
+          
+            <li>
+              <h3><a href="/projects/fxbrain/">FXBrain — Financial AI Decision Support</a></h3>
+              <p>An early-stage MVP for an AI-assisted Forex analysis platform, exploring product workflows for market analysis, trading signals, alerts, and decision-support tools.</p>
+              <small>Tech: Financial AI, Forex, Product MVP</small>
+            </li>
+          
+            <li>
+              <h3><a href="/projects/interactive-cv-agent/">Interactive CV Agent</a></h3>
+              <p>Conversational AI agent for building and exploring professional profiles, with distinct Employee and Employer interaction modes.</p>
+              <small>Tech: Python, LLMs, LangChain</small>
+            </li>
+          
+            <li>
+              <h3><a href="/projects/nety/">Nety — Agentless Network Monitor</a></h3>
+              <p>Full-stack network monitoring dashboard with real-time alerting and device management built with Python, Flask, React, and Vite.</p>
+              <small>Tech: Python, Flask, React, Vite</small>
+            </li>
+          
+            <li>
+              <h3><a href="/projects/ai-itinerary-generator/">AI Itinerary Generator (Serverless Edge)</a></h3>
+              <p>Serverless travel itinerary generator with async processing, real-time status tracking, and Firestore persistence running on Cloudflare Workers.</p>
+              <small>Tech: Cloudflare Workers, OpenAI GPT-4, Firestore</small>
+            </li>
+          
+            <li>
+              <h3><a href="/projects/cafebot/">Cafebot — Conversational Order Management</a></h3>
+              <p>Conversational ordering chatbot for coffeeshops with natural language intent extraction and deterministic transaction state machine.</p>
+              <small>Tech: Python, LLMs, Streamlit</small>
+            </li>
+          
+        </ul>
+      </section>
+      <section id="recent-articles">
+        <h2>Recent Technical Notes &amp; Articles</h2>
+        <ul>
+          
+            <li>
+              <h3><a href="/blog/hash-vs-encryption-vs-encoding/">Hash vs Encryption vs Encoding: A Technical Deep Dive</a></h3>
+              <time datetime="2025-01-10">2025-01-10</time>
+              <p>A technical deep dive into hashing, encryption, and encoding — their differences, use cases, and best practices for cybersecurity and data processing.</p>
+            </li>
+          
+            <li>
+              <h3><a href="/blog/building-a-modular-social-media-data-aggregator/">Building a Resilient X (Twitter) Crawler Bot</a></h3>
+              <time datetime="2026-06-16">2026-06-16</time>
+              <p>How I built a long-running system that quietly collects public data from X (Twitter) — and the engineering decisions that keep it running unattended when the platform actively works against it.</p>
+            </li>
+          
+            <li>
+              <h3><a href="/blog/bert-emotion-classification/">Fine-tuning BERT for Multi-label Emotion Classification: 8 Emotions, 3 Polarities, Persian Text</a></h3>
+              <time datetime="2026-07-01">2026-07-01</time>
+              <p>How I fine-tuned ParsBERT to classify Persian text across 8 emotion categories and 3 polarities, built a 15K-sentence dataset, and introduced human-in-the-loop retraining to keep accuracy climbing in production.</p>
+            </li>
+          
+            <li>
+              <h3><a href="/blog/rag-persian-legal-documents/">Building a RAG Chatbot Over Persian Legal Documents: Chunking, Retrieval, and Hallucination Control</a></h3>
+              <time datetime="2026-07-05">2026-07-05</time>
+              <p>How I built a production RAG chatbot for Persian legal documents using ChromaDB and LangChain — and why naive chunking destroys legal reasoning, how hybrid retrieval fixed it, and what actually reduced hallucination rate by 60%.</p>
+            </li>
+          
+            <li>
+              <h3><a href="/blog/yolov8-candlestick-chart-patterns/">YOLOv8 for Candlestick Patterns: A FintechPlus Case Study</a></h3>
+              <time datetime="2026-07-09">2026-07-09</time>
+              <p>A transparent note on an internal FintechPlus result and how it differs from my public pretrained-model experiment.</p>
+            </li>
+          
+            <li>
+              <h3><a href="/blog/voip-pipeline-asterisk-stt-intent/">Building a VoIP Intelligence Pipeline: Asterisk → STT → Summarization &amp; Intent Classification</a></h3>
+              <time datetime="2026-07-13">2026-07-13</time>
+              <p>How I connected Asterisk/Issabel PBX to a real-time speech-to-text pipeline, added LLM-based call summarization and intent classification, and what the production integration actually looks like — routing rules, audio streaming, latency, and error handling.</p>
+            </li>
+          
+        </ul>
+      </section>
+    </main>
+  </div>
+  </body>
+</html>

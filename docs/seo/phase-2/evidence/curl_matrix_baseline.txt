@@ -1,0 +1,165 @@
+URL: http://abolfazlabbasi.com/
+HTTP/1.1 200 OK
+Content-Type: text/html
+Server: cloudflare
+---
+URL: http://www.abolfazlabbasi.com/
+HTTP/1.1 522 <none>
+Content-Type: text/plain; charset=UTF-8
+Server: cloudflare
+---
+URL: https://www.abolfazlabbasi.com/
+HTTP/1.1 200 Connection established
+HTTP/2 522 
+content-type: text/plain; charset=UTF-8
+x-frame-options: SAMEORIGIN
+server: cloudflare
+cf-ray: a6f0324ffe821c7e-AMS
+---
+URL: https://abolfazlabbasi.com/
+HTTP/1.1 200 Connection established
+HTTP/2 200 
+content-type: text/html
+cf-cache-status: HIT
+x-frame-options: SAMEORIGIN
+server: cloudflare
+cf-ray: a6f0325b5e48b8df-AMS
+---
+URL: http://fa.abolfazlabbasi.com/
+HTTP/1.1 301 Moved Permanently
+Content-Type: text/html
+Location: https://fa.abolfazlabbasi.com/
+Server: nginx/1.22.1
+HTTP/1.1 200 Connection established
+HTTP/1.1 200 OK
+Server: nginx/1.22.1
+Content-Type: text/html
+---
+URL: https://fa.abolfazlabbasi.com/
+HTTP/1.1 200 Connection established
+HTTP/1.1 200 OK
+Server: nginx/1.22.1
+Content-Type: text/html
+---
+URL: http://abolfazlabbasi.com/php.ini
+HTTP/1.1 200 OK
+Content-Type: text/html
+Server: cloudflare
+---
+URL: http://abolfazlabbasi.com/cgi-bin/
+HTTP/1.1 200 OK
+Content-Type: text/html
+Server: cloudflare
+---
+URL: http://abolfazlabbasi.com/public_html/
+HTTP/1.1 200 OK
+Content-Type: text/html
+Server: cloudflare
+---
+URL: http://abolfazlabbasi.com/fa/
+HTTP/1.1 200 OK
+Content-Type: text/html
+Server: cloudflare
+---
+URL: https://abolfazlabbasi.com/fa/
+HTTP/1.1 200 Connection established
+HTTP/2 200 
+content-type: text/html
+cf-cache-status: HIT
+x-frame-options: SAMEORIGIN
+server: cloudflare
+cf-ray: a6f032a228231c0a-AMS
+---
+URL: https://abolfazlabbasi.com/en/
+HTTP/1.1 200 Connection established
+HTTP/2 200 
+content-type: text/html
+cf-cache-status: HIT
+x-frame-options: SAMEORIGIN
+server: cloudflare
+cf-ray: a6f032b12977d579-AMS
+---
+URL: https://abolfazlabbasi.com/cdn-cgi/l/email-protection
+HTTP/1.1 200 Connection established
+HTTP/2 404 
+content-type: text/html
+x-frame-options: DENY
+x-frame-options: SAMEORIGIN
+server: cloudflare
+cf-ray: a6f032c1ec5b1cc6-AMS
+---
+URL: https://www.abolfazlabbasi.com/cdn-cgi/l/email-protection
+HTTP/1.1 200 Connection established
+HTTP/2 404 
+content-type: text/html
+x-frame-options: DENY
+x-frame-options: SAMEORIGIN
+server: cloudflare
+cf-ray: a6f032cc6c016706-AMS
+---
+URL: http://abolfazlabbasi.com/?SA
+HTTP/1.1 200 OK
+Content-Type: text/html
+Server: cloudflare
+---
+URL: http://abolfazlabbasi.com/?ND
+HTTP/1.1 200 OK
+Content-Type: text/html
+Server: cloudflare
+---
+URL: http://abolfazlabbasi.com/?NA
+HTTP/1.1 200 OK
+Content-Type: text/html
+Server: cloudflare
+---
+URL: http://abolfazlabbasi.com/?SD
+HTTP/1.1 200 OK
+Content-Type: text/html
+Server: cloudflare
+---
+URL: http://abolfazlabbasi.com/?MD
+HTTP/1.1 200 OK
+Content-Type: text/html
+Server: cloudflare
+---
+URL: http://abolfazlabbasi.com/?MA
+HTTP/1.1 200 OK
+Content-Type: text/html
+Server: cloudflare
+---
+URL: https://abolfazlabbasi.com/blog/yolov8-candlestick-chart-patterns
+curl: (28) Operation timed out after 10335 milliseconds with 0 bytes received
+HTTP/1.1 200 Connection established
+HTTP/2 307 
+location: /blog/yolov8-candlestick-chart-patterns/
+x-frame-options: SAMEORIGIN
+server: cloudflare
+cf-ray: a6f03322ccb33129-AMS
+---
+URL: https://abolfazlabbasi.com/blog/yolov8-candlestick-chart-patterns/
+HTTP/1.1 200 Connection established
+HTTP/2 200 
+content-type: text/html
+cf-cache-status: HIT
+x-frame-options: SAMEORIGIN
+server: cloudflare
+cf-ray: a6f0335b098d968f-AMS
+---
+URL: https://fa.abolfazlabbasi.com/blog/yolov8-candlestick-chart-patterns/
+HTTP/1.1 200 Connection established
+HTTP/1.1 200 OK
+Server: nginx/1.22.1
+Content-Type: text/html
+---
+URL: https://abolfazlabbasi.com/this-page-does-not-exist-seo-test
+curl: (35) TLS connect error: error:0A000126:SSL routines::unexpected eof while reading
+HTTP/1.1 200 Connection established
+---
+URL: https://fa.abolfazlabbasi.com/this-page-does-not-exist-seo-test
+curl: (35) TLS connect error: error:0A000126:SSL routines::unexpected eof while reading
+HTTP/1.1 200 Connection established
+---
+URL: https://api.abolfazlabbasi.com/
+curl: (35) TLS connect error: error:0A000126:SSL routines::unexpected eof while reading
+HTTP/1.1 200 Connection established
+---
