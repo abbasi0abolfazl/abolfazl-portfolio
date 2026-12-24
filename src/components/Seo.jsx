@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { homeSeo } from '@/lib/seoData';
+import { homeSeo, SITE_EN_URL, SITE_FA_URL, normalizePathname } from '@/lib/seoData';
 
 const selectors = {
   title: 'title[data-seo="title"]',
@@ -24,8 +24,31 @@ function setContent(selector, content) {
   if (element && content) element.setAttribute('content', content);
 }
 
+function upsertHreflang(dataAttr, hreflang, href) {
+  let el = document.head.querySelector(`link[data-seo="${dataAttr}"], link[rel="alternate"][hreflang="${hreflang}"]`);
+  if (!el) {
+    el = document.createElement('link');
+    el.setAttribute('data-seo', dataAttr);
+    el.setAttribute('rel', 'alternate');
+    el.setAttribute('hreflang', hreflang);
+    document.head.appendChild(el);
+  }
+  el.setAttribute('href', href);
+}
+
 export default function Seo({ metadata = homeSeo() }) {
   useEffect(() => {
+    const isFaHost = typeof window !== 'undefined' && window.location.hostname === 'fa.abolfazlabbasi.com';
+    const normalizedPath = metadata.pathname
+      ? normalizePathname(metadata.pathname)
+      : normalizePathname(new URL(metadata.canonical || `${SITE_EN_URL}/`).pathname);
+
+    const enUrl = metadata.enUrl || `${SITE_EN_URL}${normalizedPath}`;
+    const isBlogPost = /^\/blog\/[^/]+\/$/.test(normalizedPath);
+    const hasFa = metadata.hasFaTranslation !== false && !isBlogPost;
+    const faUrl = hasFa ? (metadata.faUrl || `${SITE_FA_URL}${normalizedPath}`) : null;
+    const activeCanonical = isFaHost && faUrl ? faUrl : enUrl;
+
     document.title = metadata.title;
     const title = document.head.querySelector(selectors.title);
     if (title) title.textContent = metadata.title;
@@ -34,44 +57,30 @@ export default function Seo({ metadata = homeSeo() }) {
     setContent(selectors.ogTitle, metadata.title);
     setContent(selectors.ogDescription, metadata.description);
     setContent(selectors.ogType, metadata.type || 'website');
-    setContent(selectors.ogUrl, metadata.canonical);
+    setContent(selectors.ogUrl, activeCanonical);
     setContent(selectors.ogImage, metadata.image);
     setContent(selectors.twitterTitle, metadata.title);
     setContent(selectors.twitterDescription, metadata.description);
     setContent(selectors.twitterImage, metadata.image);
 
-    const isFaHost = typeof window !== 'undefined' && window.location.hostname === 'fa.abolfazlabbasi.com';
-    const enUrl = metadata.canonical || 'https://abolfazlabbasi.com/';
-    const faUrl = enUrl.replace('https://abolfazlabbasi.com', 'https://fa.abolfazlabbasi.com');
-    const isBlogPost = /\/blog\/[^/]+\/?$/.test(enUrl);
-    const hasFa = metadata.hasFaTranslation !== false && !isBlogPost;
-    const activeCanonical = isFaHost && hasFa ? faUrl : enUrl;
+    let canonical = document.head.querySelector(selectors.canonical);
+    if (!canonical) {
+      canonical = document.createElement('link');
+      canonical.setAttribute('data-seo', 'canonical');
+      canonical.setAttribute('rel', 'canonical');
+      document.head.appendChild(canonical);
+    }
+    canonical.setAttribute('href', activeCanonical);
 
-    setContent(selectors.ogUrl, activeCanonical);
+    upsertHreflang('hreflang-en', 'en', enUrl);
+    upsertHreflang('hreflang-default', 'x-default', enUrl);
 
-    const canonical = document.head.querySelector(selectors.canonical);
-    if (canonical) canonical.setAttribute('href', activeCanonical);
-
-    const hlEn = document.head.querySelector(selectors.hreflangEn);
-    if (hlEn) hlEn.setAttribute('href', enUrl);
-
-    const hlDef = document.head.querySelector(selectors.hreflangDefault);
-    if (hlDef) hlDef.setAttribute('href', enUrl);
-
-    const hlFa = document.head.querySelector(selectors.hreflangFa);
-    if (hasFa) {
-      if (hlFa) {
-        hlFa.setAttribute('href', faUrl);
-      } else {
-        const link = document.createElement('link');
-        link.setAttribute('data-seo', 'hreflang-fa');
-        link.setAttribute('rel', 'alternate');
-        link.setAttribute('hreflang', 'fa');
-        link.setAttribute('href', faUrl);
-        document.head.appendChild(link);
-      }
-    } else if (hlFa) {
-      hlFa.remove();
+    const existingFa = document.head.querySelector(selectors.hreflangFa)
+      || document.head.querySelector('link[rel="alternate"][hreflang="fa"]');
+    if (hasFa && faUrl) {
+      upsertHreflang('hreflang-fa', 'fa', faUrl);
+    } else if (existingFa) {
+      existingFa.remove();
     }
 
     const schema = document.head.querySelector(selectors.schema);

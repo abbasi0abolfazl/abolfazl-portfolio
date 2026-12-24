@@ -1,0 +1,6 @@
+# Legacy path permanent redirects (Cloudflare Workers Static Assets / Pages)
+/en / 301
+/en/ / 301
+/fa https://fa.abolfazlabbasi.com/ 301
+/fa/ https://fa.abolfazlabbasi.com/ 301
+/fa/* https://fa.abolfazlabbasi.com/:splat 301

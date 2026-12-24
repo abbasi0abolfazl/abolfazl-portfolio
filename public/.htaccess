@@ -7,14 +7,27 @@
   CacheLookup on
 </IfModule>
 
-# 2. Force HTTPS (Cloudflare & Origin compatible)
+# Custom Error Page (Real 404 — no Soft 404)
+ErrorDocument 404 /404.html
+
+# 2. Canonical Host, HTTPS & Legacy Path Redirects
 <IfModule mod_rewrite.c>
   RewriteEngine On
   RewriteBase /
 
+  # Block sensitive / legacy server paths explicitly
+  RewriteRule ^(php\.ini|cgi-bin(/.*)?|public_html(/.*)?)$ - [F,L,NC]
+
+  # Permanent redirects for legacy language prefixes
+  RewriteRule ^en/?$ https://abolfazlabbasi.com/ [L,R=301,NC]
+  RewriteRule ^fa/?$ https://fa.abolfazlabbasi.com/ [L,R=301,NC]
+  RewriteRule ^fa/(.*)$ https://fa.abolfazlabbasi.com/$1 [L,R=301,NC]
+
+  # Force HTTPS & remove www on main EN domain
   RewriteCond %{HTTP:CF-Visitor} '"scheme":"http"' [OR]
   RewriteCond %{HTTP:X-Forwarded-Proto} =http [OR]
-  RewriteCond %{HTTPS} off
+  RewriteCond %{HTTPS} off [OR]
+  RewriteCond %{HTTP_HOST} ^www\.abolfazlabbasi\.com$ [NC]
   RewriteCond %{HTTP_HOST} ^(www\.)?abolfazlabbasi\.com$ [NC]
   RewriteRule ^ https://abolfazlabbasi.com%{REQUEST_URI} [L,R=301]
 </IfModule>
@@ -83,20 +96,21 @@
   AddOutputFilterByType DEFLATE font/opentype application/x-font-ttf application/vnd.ms-fontobject image/svg+xml
 </IfModule>
 
-# 6. SPA Routing Fallback
+# 6. Pre-rendered Static Route Resolution & Real 404 (No Soft 404)
 <IfModule mod_rewrite.c>
   RewriteEngine On
   RewriteBase /
 
-  # Allow existing real files, directories, or pre-rendered route folders to be served directly
+  # Allow existing real files or directories to be served directly
   RewriteCond %{REQUEST_FILENAME} -f [OR]
   RewriteCond %{REQUEST_FILENAME} -d
   RewriteRule ^ - [L]
 
-  # If route has a trailing pre-rendered index.html (e.g. /blog/post-name/index.html)
+  # Redirect non-trailing-slash pre-rendered routes permanently (301)
   RewriteCond %{DOCUMENT_ROOT}/$1/index.html -f
-  RewriteRule ^(.*)$ $1/index.html [L]
+  RewriteCond %{REQUEST_URI} !/$
+  RewriteRule ^(.+)$ /$1/ [L,R=301]
 
-  # Default fallback for SPA client-side routing
-  RewriteRule ^ index.html [L]
+  # Unknown paths return real HTTP 404 using ErrorDocument 404 /404.html
+  RewriteRule ^ - [R=404,L]
 </IfModule>

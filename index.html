@@ -49,16 +49,23 @@
             document.documentElement.style.colorScheme = 'light';
           }
 
-          var storedLang = localStorage.getItem('portfolio_lang');
-          var isIranTimezone = false;
-          try {
-            var tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
-            isIranTimezone = tz.indexOf('Tehran') !== -1;
-          } catch (e) {}
-          var isPersianNav = (navigator.languages && navigator.languages.some(function(l) { return l.indexOf('fa') === 0; })) ||
-                             (navigator.language && navigator.language.indexOf('fa') === 0);
-
-          var activeLang = storedLang || (isIranTimezone || isPersianNav ? 'fa' : 'en');
+          var host = window.location.hostname;
+          var activeLang;
+          if (host === 'fa.abolfazlabbasi.com') {
+            activeLang = 'fa';
+          } else if (host === 'abolfazlabbasi.com' || host === 'www.abolfazlabbasi.com') {
+            activeLang = 'en';
+          } else {
+            var storedLang = localStorage.getItem('portfolio_lang');
+            var isIranTimezone = false;
+            try {
+              var tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+              isIranTimezone = tz.indexOf('Tehran') !== -1;
+            } catch (e) {}
+            var isPersianNav = (navigator.languages && navigator.languages.some(function(l) { return l.indexOf('fa') === 0; })) ||
+                               (navigator.language && navigator.language.indexOf('fa') === 0);
+            activeLang = storedLang || (isIranTimezone || isPersianNav ? 'fa' : 'en');
+          }
           document.documentElement.setAttribute('lang', activeLang);
           document.documentElement.setAttribute('dir', activeLang === 'fa' ? 'rtl' : 'ltr');
         } catch (e) {}
