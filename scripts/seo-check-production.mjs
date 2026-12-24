@@ -55,11 +55,23 @@ async function checkNotFound(url) {
 
 async function checkRedirect(url, expectedTarget, allowedStatuses = [301, 308]) {
   const res = await fetch(url, { redirect: 'manual', signal: AbortSignal.timeout(15000) });
-  const loc = res.headers.get('location');
+  const rawLoc = res.headers.get('location');
+  const resolvedLoc = rawLoc ? new URL(rawLoc, url).toString() : null;
   if (!allowedStatuses.includes(res.status)) {
     errors.push(`Redirect ${url} returned HTTP ${res.status} (expected ${allowedStatuses.join('/')})`);
-  } else if (expectedTarget && loc !== expectedTarget) {
-    errors.push(`Redirect ${url} -> ${loc} (expected ${expectedTarget})`);
+  } else if (expectedTarget && resolvedLoc !== expectedTarget) {
+    errors.push(`Redirect ${url} -> ${rawLoc} (resolved: ${resolvedLoc}, expected ${expectedTarget})`);
+  }
+}
+
+async function checkTrailingSlashRedirect(url, expectedTarget) {
+  const res = await fetch(url, { redirect: 'manual', signal: AbortSignal.timeout(15000) });
+  const rawLoc = res.headers.get('location');
+  const resolvedLoc = rawLoc ? new URL(rawLoc, url).toString() : null;
+  if (res.status === 307 || res.status === 302) {
+    warnings.push(`Trailing-slash redirect ${url} -> ${resolvedLoc} uses temporary HTTP ${res.status} (recommended: 301/308 via Cloudflare Redirect Rule)`);
+  } else if ((res.status !== 301 && res.status !== 308) || resolvedLoc !== expectedTarget) {
+    errors.push(`Trailing-slash redirect ${url} returned HTTP ${res.status} -> ${resolvedLoc} (expected 301/308 -> ${expectedTarget})`);
   }
 }
 
@@ -70,6 +82,9 @@ await checkRedirect('http://abolfazlabbasi.com/', 'https://abolfazlabbasi.com/')
 await checkRedirect('http://fa.abolfazlabbasi.com/', 'https://fa.abolfazlabbasi.com/');
 await checkRedirect('https://abolfazlabbasi.com/fa/', 'https://fa.abolfazlabbasi.com/');
 await checkRedirect('https://abolfazlabbasi.com/en/', 'https://abolfazlabbasi.com/');
+
+await checkTrailingSlashRedirect('https://abolfazlabbasi.com/blog', 'https://abolfazlabbasi.com/blog/');
+await checkTrailingSlashRedirect('https://abolfazlabbasi.com/blog/yolov8-candlestick-chart-patterns', 'https://abolfazlabbasi.com/blog/yolov8-candlestick-chart-patterns/');
 
 await checkNotFound('https://abolfazlabbasi.com/non-existent-seo-probe/');
 await checkNotFound('https://fa.abolfazlabbasi.com/non-existent-seo-probe/');

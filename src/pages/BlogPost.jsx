@@ -30,11 +30,10 @@ export default function BlogPost() {
     });
   }, [slug]);
 
-  // نمایش لودینگ
+  // نمایش لودینگ (بدون بازنویسی تگ‌های SEO استاتیک مقاله)
   if (isLoading) {
     return (
       <main className="pt-24 pb-16 px-4 min-h-screen">
-        <Seo metadata={blogIndexSeo()} />
         <div className="max-w-3xl mx-auto animate-pulse space-y-4">
           <div className="h-4 w-20 shimmer rounded" />
           <div className="h-8 w-4/5 shimmer rounded" />
